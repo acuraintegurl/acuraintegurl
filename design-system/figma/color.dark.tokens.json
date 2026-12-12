@@ -1,0 +1,145 @@
+{
+  "color": {
+    "surface": {
+      "$type": "color",
+      "$value": "#151513",
+      "$description": "Page background. Warm paper, never pure white, so raised cards read without heavy shadows."
+    },
+    "surface-raised": {
+      "$type": "color",
+      "$value": "#1f1f1c",
+      "$description": "Cards, message bubbles from the assistant, menus, the prompt input."
+    },
+    "surface-sunken": {
+      "$type": "color",
+      "$value": "#0e0e0d",
+      "$description": "Wells: tool output, code, the user's own message bubble, inactive tracks."
+    },
+    "line": {
+      "$type": "color",
+      "$value": "#2f2e2a",
+      "$description": "Hairline dividers and card borders. Decorative only; never the sole edge of a control."
+    },
+    "line-strong": {
+      "$type": "color",
+      "$value": "#77736a",
+      "$description": "Control borders (inputs, quiet buttons, checkboxes). Meets 3:1 against surface and surface-raised in both themes."
+    },
+    "ink": {
+      "$type": "color",
+      "$value": "#f2f0ea",
+      "$description": "Primary text on surface, surface-raised and surface-sunken. Also the fill of the primary button."
+    },
+    "ink-muted": {
+      "$type": "color",
+      "$value": "#a8a499",
+      "$description": "Secondary text: timestamps, step details, captions. 4.5:1+ on every surface in both themes."
+    },
+    "ink-subtle": {
+      "$type": "color",
+      "$value": "#77736a",
+      "$description": "Placeholder text and pending-step icons only. Below 4.5:1 by design; never for content a person must read."
+    },
+    "on-ink": {
+      "$type": "color",
+      "$value": "#151513",
+      "$description": "Text and icons on an ink fill (primary button, send button)."
+    },
+    "agent": {
+      "$type": "color",
+      "$value": "#6fbfa5",
+      "$description": "The agent's colour: AI activity, generated content markers, thinking indicators, citations. Text-safe on surface and surface-raised."
+    },
+    "agent-soft": {
+      "$type": "color",
+      "$value": "#1a2c26",
+      "$description": "Background for agent chips, the active step row, AI-generated badges. Pair with agent text."
+    },
+    "on-agent": {
+      "$type": "color",
+      "$value": "#0d1a16",
+      "$description": "Text on an agent fill (citation markers, progress fills with labels)."
+    },
+    "human": {
+      "$type": "color",
+      "$value": "#f2905f",
+      "$description": "The person's colour: their edits to AI output, their authored content, 'edited by you' marks. Text-safe on surface and surface-raised."
+    },
+    "human-soft": {
+      "$type": "color",
+      "$value": "#3a2118",
+      "$description": "Background for human-provenance badges and highlighted user edits. Pair with human text."
+    },
+    "attention": {
+      "$type": "color",
+      "$value": "#f0b44c",
+      "$description": "Needs-you states: an approval waiting, a question from the agent, a usage limit approaching."
+    },
+    "attention-soft": {
+      "$type": "color",
+      "$value": "#33270f",
+      "$description": "Background of approval cards and waiting steps. Pair with attention or ink text."
+    },
+    "danger": {
+      "$type": "color",
+      "$value": "#f97066",
+      "$description": "Failures and destructive actions: a failed step, 'Deny', a hard limit reached."
+    },
+    "danger-soft": {
+      "$type": "color",
+      "$value": "#3a1614",
+      "$description": "Background of error states. Pair with danger or ink text."
+    },
+    "focus": {
+      "$type": "color",
+      "$value": "#7aa2ff",
+      "$description": "Keyboard focus ring on every interactive element: 2px ring, 2px offset."
+    }
+  },
+  "shadow": {
+    "shadow-pop": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": "rgba(0,0,0,0.5)",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 1,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 2,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        {
+          "color": "rgba(0,0,0,0.5)",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 8,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 24,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        }
+      ],
+      "$description": "Menus, popovers, source hover cards. Cards at rest use a line border, not a shadow."
+    }
+  }
+}
