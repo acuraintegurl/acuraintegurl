@@ -8,8 +8,11 @@ A sellable design system for the moments AI products usually get wrong: thinking
 |---|---|
 | `index.html`, `site/` | Waitlist landing page, built with the kit's own live components |
 | `design-system/project/` | The design system source: tokens, 18 React components, guidelines, cover |
+| `examples/agent-workspace.html` | A full, interactive agent-run screen built only from Tandem components (fictional data) |
+| `dist/tandem-sample.zip` | **The free sample** (lead magnet): 10 components, tokens, guidelines, demo page. Attach it to your welcome email |
 | `docs/research.md` | Pattern research across current AI products (Mobbin), the evidence behind every component |
 | `docs/business-plan.md` | Products, pricing, revenue math, stack, 13-week timeline, risks |
+| `docs/license-draft.md` | Plain-language licence terms for each tier (get it reviewed) |
 | `marketing/content-calendar.md` | 12 drafted posts (4 weeks), LinkedIn and X |
 | `marketing/launch-kit.md` | Store page copy, email sequence, Product Hunt and Figma Community plan |
 | `marketing/images/` | Ready-to-post 1080×1350 images rendered from live components |
@@ -20,6 +23,7 @@ A sellable design system for the moments AI products usually get wrong: thinking
 
 ```bash
 node scripts/build-site.js      # after any change to design-system/project
+node scripts/build-sample.js    # rebuild the free sample zip
 node scripts/render-social.js   # regenerate post images (needs Playwright)
 ```
 
@@ -31,3 +35,4 @@ Open `index.html` in a browser to preview. To publish the site, enable GitHub Pa
 2. Check the name "Tandem" (trademark, domain, store) and buy the domain.
 3. Read your employment contract's IP and outside-work clauses.
 4. Build the Figma library, starting with the 10 free-sample components.
+5. Have the licence terms in `docs/license-draft.md` reviewed before you sell.

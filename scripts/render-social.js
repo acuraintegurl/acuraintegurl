@@ -33,6 +33,12 @@ const slides = {
     js: `h(T.ApprovalCard,{title:'Send the follow-up email to 14 attendees?',description:'Drafted from the meeting notes. Sends from your address.',risk:'high',action:{tool:'gmail.send',target:'14 recipients',preview:'Subject: Notes and next steps from Tuesday'},onApprove:function(){},onDeny:function(){},onEdit:function(){}})` },
   'w3-mon-error': { title: '“An error occurred. Retry.” is not an error message.', body: `<div class="stage" id="s"></div>`,
     js: `h(T.AIError,{title:'Stopped at step 3 of 5',reason:'q3-report.pdf is password-protected, so I could not read the revenue table.',completed:['Found 5 competitors','Collected 5 pricing pages'],failedStep:'Read revenue table',primaryLabel:'Retry from step 3',secondaryLabel:'Upload another file'})` },
+  'w2-wed-citations': { title: 'Don’t link the page. Show the sentence.', body: `<div class="stage" id="s"></div>`,
+    js: `h('div',null,h('p',{style:{fontSize:17,lineHeight:'28px',margin:0,maxWidth:520}},'The cheapest business tier is $18',h(T.Citation,{n:1,open:true,source:{domain:'notewise.example',title:'Notewise pricing',snippet:'Business: $18 per seat per month, billed annually.'}}),' a seat, on annual billing.'),h('div',{style:{marginTop:150}},h(T.SourceList,{sources:[{n:1,title:'Notewise pricing',domain:'notewise.example'},{n:2,title:'Minutely plans',domain:'minutely.example'}]})))` },
+  'w3-wed-limits': { title: 'A usage limit is not an error. Stop making it red.', body: `<div class="stage" id="s"></div>`,
+    js: `h(React.Fragment,null,h(T.UsageMeter,{label:'Agent credits',used:640,limit:1000,resets:'Jan 1'}),h(T.UsageMeter,{label:'Deep research runs',used:9,limit:10,unit:'runs',resets:'tomorrow',actionLabel:'Get more'}),h(T.AIError,{kind:'limit',title:'You have used today’s deep research runs',reason:'They reset at 9:00 am. Quick answers still work.',primaryLabel:'See plans',secondaryLabel:'Use quick answer'}))` },
+  'w4-mon-agentrun': { title: 'Anatomy of an agent run.', body: `<div class="stage" id="s"></div>`,
+    js: `h(T.AgentRun,{title:'Competitor pricing brief',elapsed:74,onStop:function(){},steps:[{label:'Find the closest competitors',status:'done',duration:'0:12'},{label:'Collect public pricing pages',status:'done',duration:'0:38',tools:[{name:'search_web',args:'"pricing 2026"',status:'done',duration:'2.1s'}]},{label:'Share the table with the team',status:'waiting',detail:'Waiting for your approval'},{label:'Write the brief',status:'pending'}]})` },
 };
 
 (async () => {

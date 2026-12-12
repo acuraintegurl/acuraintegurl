@@ -95,6 +95,8 @@ body { margin: 0; font-family: var(--font-sans); font-size: 15px; line-height: 2
 .td-cite { font: inherit; font-family: var(--font-mono); font-size: 11px; line-height: 16px; font-weight: 500; min-width: 18px; height: 18px; padding: 0 4px; border-radius: var(--radius-sm); border: 0; background: var(--agent-soft); color: var(--agent); cursor: pointer; vertical-align: 2px; margin: 0 1px; }
 .td-cite:hover, .td-cite-wrap[data-open="true"] .td-cite { background: var(--agent); color: var(--on-agent); }
 .td-source-pop { position: absolute; left: 0; top: calc(100% + 6px); z-index: 5; width: 280px; padding: var(--space-3); border-radius: var(--radius-md); background: var(--surface-raised); border: 1px solid var(--line); box-shadow: var(--shadow-pop); display: none; text-align: left; }
+.td-cite-wrap[data-align="end"] .td-source-pop { left: auto; right: 0; }
+.td-source-pop { max-width: calc(100vw - 16px); box-sizing: border-box; }
 .td-cite-wrap:hover .td-source-pop, .td-cite-wrap:focus-within .td-source-pop, .td-cite-wrap[data-open="true"] .td-source-pop { display: block; }
 .td-source-domain { font-size: 12px; line-height: 16px; color: var(--ink-muted); display: flex; align-items: center; gap: var(--space-1); }
 .td-source-title { font-size: 14px; line-height: 20px; font-weight: 600; margin: 2px 0; color: var(--ink); }

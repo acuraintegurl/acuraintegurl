@@ -3,6 +3,8 @@
 Platforms: **LinkedIn** (main) and **X** (same idea, shorter). Three posts a week: Mon, Wed, Fri.
 Format: a carousel or a single image made from the live components (screenshot `index.html` or the design system's previews). Every post ends with one CTA pointing to the free sample.
 
+**Ready-made images** in `marketing/images/`: `w1-mon-thinking`, `w1-wed-provenance`, `w2-mon-approval`, `w2-wed-citations`, `w3-mon-error`, `w3-wed-limits`, `w4-mon-agentrun`. For a video post, screen-record `examples/agent-workspace.html` (about 15 seconds from start to finished answer).
+
 The rule: teach one pattern per post. Show the bad version, explain why, show the fix.
 
 ---

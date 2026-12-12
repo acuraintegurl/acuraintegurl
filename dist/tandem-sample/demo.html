@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tandem free sample</title>
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="tandem.css">
+<style>
+  main { max-width: 760px; margin: 0 auto; padding: 48px 24px; }
+  h1 { font-size: 32px; line-height: 38px; letter-spacing: -0.02em; margin: 0 0 8px; }
+  .intro { color: var(--ink-muted); margin: 0 0 40px; }
+  main > section { border-top: 1px solid var(--line); padding: 24px 0 32px; }
+  h2 { font-size: 16px; margin: 0 0 16px; font-family: var(--font-mono); font-weight: 500; }
+  .toggle { position: fixed; top: 16px; right: 16px; }
+</style></head>
+<body><main>
+<h1>Tandem: free sample</h1>
+<p class="intro">10 AI-pattern components. Usage rules are in <code>guidelines/</code>. Toggle the theme with the button in the corner.</p>
+<section><h2>Button</h2><div id="c-Button"></div></section>
+<section><h2>Badge</h2><div id="c-Badge"></div></section>
+<section><h2>ProvenanceBadge</h2><div id="c-ProvenanceBadge"></div></section>
+<section><h2>ThinkingIndicator</h2><div id="c-ThinkingIndicator"></div></section>
+<section><h2>AgentRun</h2><div id="c-AgentRun"></div></section>
+<section><h2>ToolCall</h2><div id="c-ToolCall"></div></section>
+<section><h2>Citation</h2><div id="c-Citation"></div></section>
+<section><h2>SourceList</h2><div id="c-SourceList"></div></section>
+<section><h2>ApprovalCard</h2><div id="c-ApprovalCard"></div></section>
+<section><h2>AIError</h2><div id="c-AIError"></div></section>
+</main>
+<button class="td-btn td-btn-sm toggle" type="button" onclick="var d=document.documentElement;d.dataset.theme=d.dataset.theme==='dark'?'light':'dark'">Toggle theme</button>
+<script src="vendor/react.production.min.js"></script><script src="vendor/react-dom.production.min.js"></script><script src="tandem.js"></script>
+<script>
+  var T = window.Tandem, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('c-Button')).render(h('div', { className: 'td-row' },
+    h(T.Button, { variant: 'primary' }, 'Run agent'),
+    h(T.Button, null, 'Edit plan'),
+    h(T.Button, { variant: 'ghost' }, 'Cancel'),
+    h(T.Button, { size: 'sm', icon: 'retry' }, 'Retry step'),
+    h(T.Button, { size: 'sm', variant: 'ghost', className: 'td-btn-danger' }, 'Deny')));
+  ReactDOM.createRoot(document.getElementById('c-Badge')).render(h('div', { className: 'td-row' },
+    h(T.Badge, null, 'Draft'),
+    h(T.Badge, { tone: 'agent', mark: 'agent' }, 'Agent'),
+    h(T.Badge, { tone: 'human', mark: 'human' }, 'You'),
+    h(T.Badge, { tone: 'attention' }, 'Waiting'),
+    h(T.Badge, { tone: 'danger' }, 'Failed')));
+  ReactDOM.createRoot(document.getElementById('c-ProvenanceBadge')).render(h('div', { className: 'td-row' },
+    h(T.ProvenanceBadge, { kind: 'generated' }),
+    h(T.ProvenanceBadge, { kind: 'suggested' }),
+    h(T.ProvenanceBadge, { kind: 'edited' }),
+    h(T.ProvenanceBadge, { kind: 'human' })));
+  ReactDOM.createRoot(document.getElementById('c-ThinkingIndicator')).render(h('div', { className: 'td-stage', style: { padding: 0 } },
+    h(T.ThinkingIndicator, { level: 'quiet' }),
+    h(T.ThinkingIndicator, { level: 'narrated', label: 'Searching', step: 'Reading 12 sources on 2026 pricing', elapsed: 7, live: true }),
+    h(T.ThinkingIndicator, { level: 'estimated', label: 'Deep research', eta: 'about 3 min left', progress: 0.42, step: 'Comparing figures across 30 sources', onCancel: function () {} })));
+  ReactDOM.createRoot(document.getElementById('c-AgentRun')).render(h(T.AgentRun, { title: 'Competitor pricing brief', elapsed: 74, live: true, onStop: function () {}, steps: [
+    { label: 'Find the five closest competitors', status: 'done', duration: '0:12' },
+    { label: 'Collect public pricing pages', status: 'done', duration: '0:38', tools: [
+      { name: 'search_web', args: '"AI notetaker pricing 2026"', status: 'done', duration: '2.1s', output: '8 results · kept 5' }] },
+    { label: 'Normalise plans to per-seat monthly', status: 'active', detail: 'Converting annual plans and regional prices', tools: [
+      { name: 'run_code', args: 'normalise.py', status: 'running' }] },
+    { label: 'Draft the brief', status: 'pending' },
+    { label: 'Check every figure has a source', status: 'pending' }] }));
+  ReactDOM.createRoot(document.getElementById('c-ToolCall')).render(h('div', { style: { display: 'flex', flexDirection: 'column', gap: 6, maxWidth: 520 } },
+    h(T.ToolCall, { name: 'search_web', args: '"AI notetaker pricing 2026"', status: 'done', duration: '2.1s', defaultOpen: true, output: '8 results\n1. otter.ai/pricing\n2. fireflies.ai/pricing\n3. granola.ai/pricing' }),
+    h(T.ToolCall, { name: 'run_code', args: 'normalise.py', status: 'running' }),
+    h(T.ToolCall, { name: 'read_file', args: 'q3-report.pdf', status: 'error', duration: '0.4s', output: 'File is password-protected.' })));
+  ReactDOM.createRoot(document.getElementById('c-Citation')).render(h('p', { style: { maxWidth: 520, margin: 0 } },
+    'Most AI notetakers moved to per-seat pricing in 2026',
+    h(T.Citation, { n: 1, open: true, source: { domain: 'otter.ai', title: 'Otter pricing: plans for every team', snippet: 'Business: $20 per user per month, billed annually.' } }),
+    ', with business tiers clustering around $20 a month',
+    h(T.Citation, { n: 2, source: { domain: 'fireflies.ai', title: 'Fireflies pricing', snippet: 'Business plan $19/seat/mo annually.' } }),
+    '.'));
+  ReactDOM.createRoot(document.getElementById('c-SourceList')).render(h(T.SourceList, { sources: [
+    { n: 1, title: 'Otter pricing: plans for every team', domain: 'otter.ai' },
+    { n: 2, title: 'Fireflies pricing', domain: 'fireflies.ai' },
+    { n: 3, title: 'The 2026 meeting-AI market map', domain: 'example-research.com' }] }));
+  ReactDOM.createRoot(document.getElementById('c-ApprovalCard')).render(h(T.ApprovalCard, {
+    title: 'Send the follow-up email to 14 attendees?',
+    description: 'The agent drafted it from the meeting notes. It will send from your address.',
+    risk: 'high',
+    action: { tool: 'gmail.send', target: '14 recipients', preview: 'Subject: Notes and next steps from Tuesday\nHi all, thanks for joining. Here is what we agreed...' },
+    onApprove: function () {}, onDeny: function () {}, onEdit: function () {} }));
+  ReactDOM.createRoot(document.getElementById('c-AIError')).render(h('div', { style: { display: 'flex', flexDirection: 'column', gap: 16 } },
+    h(T.AIError, { title: 'Stopped at step 3 of 5', reason: 'q3-report.pdf is password-protected, so I could not read the revenue table.',
+      completed: ['Found 5 competitors', 'Collected 5 pricing pages'], failedStep: 'Read revenue table from q3-report.pdf',
+      primaryLabel: 'Retry from step 3', secondaryLabel: 'Upload another file' }),
+    h(T.AIError, { kind: 'limit', title: 'You have used today\u2019s deep research runs', reason: 'Your 5 runs reset at 9:00 am. Quick answers still work.',
+      primaryLabel: 'See plans', secondaryLabel: 'Use quick answer' })));
+</script></body></html>

@@ -151,7 +151,15 @@
   /* ---------- Citation / SourceList ---------- */
   function Citation(props) {
     var s = props.source || {};
-    return h('span', { className: 'td-cite-wrap', 'data-open': props.open ? 'true' : 'false' },
+    var sa = useState('start'), align = sa[0], setAlign = sa[1];
+    var ref = React.useRef(null);
+    function place() { // flip the card to the marker's right edge when it would run off-screen
+      var el = ref.current; if (!el) return;
+      var r = el.getBoundingClientRect(), vw = document.documentElement.clientWidth || window.innerWidth;
+      setAlign(r.left + 288 > vw ? 'end' : 'start');
+    }
+    useEffect(function () { if (props.open) place(); }, [props.open]);
+    return h('span', { ref: ref, className: 'td-cite-wrap', 'data-open': props.open ? 'true' : 'false', 'data-align': align, onMouseEnter: place, onFocus: place },
       h('button', { type: 'button', className: 'td-cite', 'aria-label': 'Source ' + props.n + ': ' + (s.title || '') }, props.n),
       h('span', { className: 'td-source-pop', role: 'tooltip' },
         h('span', { className: 'td-source-domain' }, h(Icon, { name: 'globe', size: 12 }), s.domain),
