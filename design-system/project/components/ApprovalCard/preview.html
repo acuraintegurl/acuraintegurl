@@ -1,0 +1,19 @@
+<!-- @dsCard group="Human in the loop" height=320 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>ApprovalCard — preview</title></head>
+<body>
+<div id="root" class="td-stage"></div>
+<script>
+  var T = window.Tandem, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h(T.ApprovalCard, {
+    title: 'Send the follow-up email to 14 attendees?',
+    description: 'The agent drafted it from the meeting notes. It will send from your address.',
+    risk: 'high',
+    action: { tool: 'gmail.send', target: '14 recipients', preview: 'Subject: Notes and next steps from Tuesday\nHi all, thanks for joining. Here is what we agreed...' },
+    onApprove: function () {}, onDeny: function () {}, onEdit: function () {} })
+  );
+</script>
+</body>
+</html>

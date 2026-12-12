@@ -1,0 +1,20 @@
+<!-- @dsCard group="Conversation" height=300 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Message — preview</title></head>
+<body>
+<div id="root" class="td-stage"></div>
+<script>
+  var T = window.Tandem, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h('div', { style: { display: 'flex', flexDirection: 'column', gap: 24 } },
+    h(T.Message, { role: 'user' }, 'Which competitor has the cheapest business tier?'),
+    h(T.Message, { role: 'assistant', author: 'Research agent', time: '2:14 pm', provenance: 'generated',
+      footer: h('span', { className: 'td-disclaimer' }, 'Check important figures. Prices change often.') },
+      h('p', null, 'Fireflies, at $19 per seat per month on annual billing',
+        h(T.Citation, { n: 2, source: { domain: 'fireflies.ai', title: 'Fireflies pricing', snippet: 'Business plan $19/seat/mo annually.' } }),
+        '. Otter is $1 more', h(T.Citation, { n: 1, source: { domain: 'otter.ai', title: 'Otter pricing', snippet: 'Business: $20 per user per month.' } }), '.')))
+  );
+</script>
+</body>
+</html>

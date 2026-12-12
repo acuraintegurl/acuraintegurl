@@ -1,0 +1,15 @@
+<!-- @dsCard group="Agent activity" height=110 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>StreamingText — preview</title></head>
+<body>
+<div id="root" class="td-stage"></div>
+<script>
+  var T = window.Tandem, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h('div', { style: { maxWidth: 520 } },
+    h(T.StreamingText, { streaming: true, text: 'The three sources agree on a 2026 figure of $4.2B. The gap between them is in how they count resale, which' }))
+  );
+</script>
+</body>
+</html>

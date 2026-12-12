@@ -1,0 +1,17 @@
+<!-- @dsCard group="Agent activity" height=220 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>ThinkingIndicator — preview</title></head>
+<body>
+<div id="root" class="td-stage"></div>
+<script>
+  var T = window.Tandem, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h('div', { className: 'td-stage', style: { padding: 0 } },
+    h(T.ThinkingIndicator, { level: 'quiet' }),
+    h(T.ThinkingIndicator, { level: 'narrated', label: 'Searching', step: 'Reading 12 sources on 2026 pricing', elapsed: 7, live: true }),
+    h(T.ThinkingIndicator, { level: 'estimated', label: 'Deep research', eta: 'about 3 min left', progress: 0.42, step: 'Comparing figures across 30 sources', onCancel: function () {} }))
+  );
+</script>
+</body>
+</html>

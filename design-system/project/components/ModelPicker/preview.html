@@ -1,0 +1,17 @@
+<!-- @dsCard group="Input" height=260 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>ModelPicker — preview</title></head>
+<body>
+<div id="root" class="td-stage"></div>
+<script>
+  var T = window.Tandem, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h(T.ModelPicker, { defaultOpen: true, value: 'auto', models: [
+    { id: 'auto', name: 'Auto', badge: 'Recommended', description: 'Picks the right model for each request' },
+    { id: 'deep', name: 'Deep', description: 'Slower; best for analysis and long documents' },
+    { id: 'fast', name: 'Fast', description: 'Quick answers for everyday questions' }] })
+  );
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!-- @dsCard group="Basics" height=64 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Badge — preview</title></head>
+<body>
+<div id="root" class="td-stage"></div>
+<script>
+  var T = window.Tandem, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h('div', { className: 'td-row' },
+    h(T.Badge, null, 'Draft'),
+    h(T.Badge, { tone: 'agent', mark: 'agent' }, 'Agent'),
+    h(T.Badge, { tone: 'human', mark: 'human' }, 'You'),
+    h(T.Badge, { tone: 'attention' }, 'Waiting'),
+    h(T.Badge, { tone: 'danger' }, 'Failed'))
+  );
+</script>
+</body>
+</html>

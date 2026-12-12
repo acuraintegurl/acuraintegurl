@@ -1,10 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tandem: the AI-first design system</title>
+  <meta name="description" content="A Figma and React design system for the moments AI products usually get wrong: thinking states, agent runs, citations, approvals and errors.">
+  <meta property="og:title" content="Tandem: the AI-first design system">
+  <meta property="og:description" content="Components for thinking states, agent runs, citations, approvals and errors. Built by a product designer with 10+ years in-house and consulting.">
+  <link rel="stylesheet" href="site/tokens.css">
+  <link rel="stylesheet" href="site/tandem.css">
+  <link rel="stylesheet" href="site/landing.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <a class="wordmark" href="#top" aria-label="Tandem home"><span class="wm-dot" aria-hidden="true"></span>Tandem</a>
+    <nav aria-label="Primary">
+      <a href="#components">Components</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="td-btn td-btn-primary td-btn-sm" href="#join">Get the free sample</a>
+  </header>
 
-    <head>
-            <iframe style="z-index:-10;position: absolute" width="100%" height="100%" src="https://www.youtube.com/embed/ZXsQAXx_ao0?autoplay=1" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-        <link rel="stylesheet" href="style.css">
-    </head>
-    <body>
-<h1>Just do it.</h1>
-        <img class="nike" src="images/logo_nike.svg"> 
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="td-mark-agent" aria-hidden="true"></span> AI-first design system · Figma + React</p>
+        <h1>Design the moments AI products usually get wrong.</h1>
+        <p class="lede">Tandem gives you the patterns your current design system doesn't have: thinking states, agent runs, tool calls, citations, approvals, provenance and AI errors. Built from a review of how leading AI products handle them today.</p>
+        <form class="join" id="join" data-waitlist>
+          <label class="td-sr" for="email">Email address</label>
+          <input id="email" name="email" type="email" required autocomplete="email" placeholder="you@company.com">
+          <button class="td-btn td-btn-primary" type="submit">Get 10 free components</button>
+          <p class="join-note" role="status">Free sample now. Founding price for the full kit when it opens.</p>
+        </form>
+      </div>
+      <div class="hero-demo" id="hero-demo" aria-label="Live Tandem components"></div>
+    </section>
 
-    </body>
+    <section class="band" aria-labelledby="problem-h">
+      <div class="wrap">
+        <h2 id="problem-h">Most AI products still show a bare "Thinking…"</h2>
+        <p class="section-lede">Waiting with no information is where people lose trust and hit refresh. Tandem's indicator says more the longer the wait.</p>
+        <div class="compare">
+          <figure class="compare-card">
+            <div class="compare-stage bare"><span class="bare-think">Thinking<span aria-hidden="true">…</span></span></div>
+            <figcaption><strong>What most products ship</strong>No step, no time, no way out.</figcaption>
+          </figure>
+          <figure class="compare-card">
+            <div class="compare-stage" id="think-demo"></div>
+            <figcaption><strong>Tandem, three levels</strong>Quiet under 3s, narrated up to 30s, then an estimate with Cancel.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" id="components" aria-labelledby="comp-h">
+      <h2 id="comp-h">18 components for working with an agent</h2>
+      <p class="section-lede">Every one is live on this page: click, expand, approve. Each comes with usage rules written from 10+ years of shipping product.</p>
+      <div class="grid">
+        <article class="tile tile-wide"><div class="tile-stage" id="demo-approval"></div><h3>ApprovalCard</h3><p>The agent asks before it sends, spends or deletes, and shows the literal action, not a summary.</p></article>
+        <article class="tile"><div class="tile-stage" id="demo-cite"></div><h3>Citation</h3><p>Numbered sources with the exact supporting sentence on hover.</p></article>
+        <article class="tile"><div class="tile-stage" id="demo-prov"></div><h3>ProvenanceBadge</h3><p>Who made this: the AI, the person, or both. Told apart by shape and colour.</p></article>
+        <article class="tile tile-wide"><div class="tile-stage" id="demo-error"></div><h3>AIError</h3><p>Says where it stopped and why, keeps every finished step, retries from there.</p></article>
+        <article class="tile tile-wide"><div class="tile-stage" id="demo-prompt"></div><h3>PromptInput + ModelPicker</h3><p>Attachments, tool modes, models described by what they're good at, and a send button that turns into Stop.</p></article>
+        <article class="tile"><div class="tile-stage" id="demo-usage"></div><h3>UsageMeter</h3><p>Warns at 80%, always shows when the allowance resets.</p></article>
+        <article class="tile"><div class="tile-stage" id="demo-feedback"></div><h3>FeedbackBar</h3><p>One-tap reasons on a thumbs-down. Useful feedback without a form.</p></article>
+        <article class="tile"><div class="tile-stage" id="demo-tool"></div><h3>ToolCall</h3><p>Every tool the agent used, in mono, with the raw output one click away.</p></article>
+        <article class="tile"><div class="tile-stage" id="demo-follow"></div><h3>FollowUps</h3><p>Three next steps as full sentences, so the person never faces a blank box.</p></article>
+      </div>
+      <p class="also">Also included: Button, Badge, StreamingText, AgentRun, SourceList, ChoicePrompt, Message, ThinkingIndicator.</p>
+    </section>
+
+    <section class="band" aria-labelledby="principles-h">
+      <div class="wrap">
+        <h2 id="principles-h">Five rules every component follows</h2>
+        <ol class="principles">
+          <li><strong>Show the work.</strong> Say what the agent is doing, for how long, and how to stop it.</li>
+          <li><strong>Mark who made what.</strong> AI output and human edits always look different.</li>
+          <li><strong>Ask before acting.</strong> Anything irreversible goes through an approval with the literal action shown.</li>
+          <li><strong>Fail specifically.</strong> Name the real cause, keep the progress, retry from where it stopped.</li>
+          <li><strong>Calm by default.</strong> One ink, two signal hues. Colour carries meaning, never decoration.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="wrap" aria-labelledby="who-h">
+      <h2 id="who-h">Who it's for</h2>
+      <div class="who">
+        <div><h3>Product designers at AI startups</h3><p>Stop designing "Thinking…" from scratch on every project. Start from patterns with states, edge cases and accessibility already worked out.</p></div>
+        <div><h3>Founders building with AI tools</h3><p>Paste in React components that make an AI feature feel trustworthy, with no designer required. Tokens adapt to your brand.</p></div>
+        <div><h3>Design-system teams</h3><p>Use Tandem as the AI layer on top of your existing system: tokens map to yours, and the guidelines drop into your docs.</p></div>
+      </div>
+    </section>
+
+    <section class="band" id="pricing" aria-labelledby="pricing-h">
+      <div class="wrap">
+        <h2 id="pricing-h">Pricing</h2>
+        <p class="section-lede">Pay once, get updates. Founding members lock in early-access pricing.</p>
+        <div class="prices">
+          <article class="price"><h3>Sample</h3><p class="amount">Free</p><ul><li>10 components</li><li>Tokens, light and dark</li><li>Usage guidelines</li></ul><a class="td-btn" href="#join">Get the sample</a></article>
+          <article class="price"><h3>Core</h3><p class="amount">$149</p><ul><li>All 18 components</li><li>Figma library</li><li>Lifetime updates</li></ul><a class="td-btn" href="#join">Join waitlist</a></article>
+          <article class="price price-featured"><span class="td-badge td-badge-agent">Most popular</span><h3>Pro</h3><p class="amount">$299</p><ul><li>Everything in Core</li><li>React + Tailwind code</li><li>Example app screens</li></ul><a class="td-btn td-btn-primary" href="#join">Join waitlist</a></article>
+          <article class="price"><h3>Team</h3><p class="amount">$699</p><ul><li>Pro for up to 10 seats</li><li>Use in client work</li><li>Priority requests</li></ul><a class="td-btn" href="#join">Join waitlist</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" id="faq" aria-labelledby="faq-h">
+      <h2 id="faq-h">Questions</h2>
+      <details><summary>What do I get today?</summary><p>The free sample: 10 components with tokens and guidelines. The full kit opens to the waitlist first, at a founding price.</p></details>
+      <details><summary>Does it work with my existing design system?</summary><p>Yes. Tandem is built on CSS custom properties. Map its tokens (surface, ink, agent, human) to yours and the components follow.</p></details>
+      <details><summary>Is the Figma library included?</summary><p>In Core, Pro and Team. It ships to early-access members as it's completed, and you get every update at no cost.</p></details>
+      <details><summary>Can I use it for client projects?</summary><p>Core and Pro cover your own products. Team covers client work and up to 10 seats.</p></details>
+      <details><summary>Who made this?</summary><p>A product designer with 10+ years of in-house and consulting work, who got tired of designing "Thinking…" from scratch.</p></details>
+    </section>
+
+    <section class="cta">
+      <h2>Your AI feature works. Make it feel trustworthy.</h2>
+      <a class="td-btn td-btn-primary" href="#join">Get the free sample</a>
+    </section>
+  </main>
+
+  <footer class="foot wrap">
+    <span class="wordmark"><span class="wm-dot" aria-hidden="true"></span>Tandem</span>
+    <span class="td-muted">© 2026 · Built with Tandem components</span>
+  </footer>
+
+  <script src="site/vendor/react.production.min.js"></script>
+  <script src="site/vendor/react-dom.production.min.js"></script>
+  <script src="site/tandem.js"></script>
+  <script src="site/landing.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<!-- @dsCard group="Trust" height=140 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>SourceList — preview</title></head>
+<body>
+<div id="root" class="td-stage"></div>
+<script>
+  var T = window.Tandem, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h(T.SourceList, { sources: [
+    { n: 1, title: 'Otter pricing: plans for every team', domain: 'otter.ai' },
+    { n: 2, title: 'Fireflies pricing', domain: 'fireflies.ai' },
+    { n: 3, title: 'The 2026 meeting-AI market map', domain: 'example-research.com' }] })
+  );
+</script>
+</body>
+</html>

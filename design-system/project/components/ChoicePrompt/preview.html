@@ -1,0 +1,20 @@
+<!-- @dsCard group="Human in the loop" height=420 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>ChoicePrompt — preview</title></head>
+<body>
+<div id="root" class="td-stage"></div>
+<script>
+  var T = window.Tandem, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h(T.ChoicePrompt, {
+    agentName: 'Research agent',
+    question: 'How should I handle plans that only list annual prices?',
+    options: [
+      { label: 'Convert to monthly', description: 'Divide by 12 and mark them as converted', recommended: true },
+      { label: 'Leave them out', description: 'Only compare plans with a published monthly price' },
+      { label: 'Show both', description: 'Adds a column; the table gets wider' }] })
+  );
+</script>
+</body>
+</html>

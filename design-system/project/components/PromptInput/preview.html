@@ -1,0 +1,20 @@
+<!-- @dsCard group="Input" height=206 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>PromptInput — preview</title></head>
+<body>
+<div id="root" class="td-stage"></div>
+<script>
+  var T = window.Tandem, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h(T.PromptInput, {
+    placeholder: 'Ask about your workspace',
+    defaultValue: 'Summarise the attached report and flag anything that changed since Q2',
+    attachments: [{ name: 'q3-report.pdf', kind: 'pdf' }, { name: 'pipeline.csv', kind: 'csv' }],
+    modes: [{ label: 'Web search', icon: 'globe', active: true }, { label: 'Deep research' }],
+    models: [{ id: 'auto', name: 'Auto', description: 'Picks the right model for each request' }, { id: 'fast', name: 'Fast', description: 'Quick answers for everyday questions' }],
+    model: 'auto' })
+  );
+</script>
+</body>
+</html>

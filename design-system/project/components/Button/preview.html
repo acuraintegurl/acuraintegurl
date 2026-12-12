@@ -1,0 +1,19 @@
+<!-- @dsCard group="Basics" height=96 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Button — preview</title></head>
+<body>
+<div id="root" class="td-stage"></div>
+<script>
+  var T = window.Tandem, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h('div', { className: 'td-row' },
+    h(T.Button, { variant: 'primary' }, 'Run agent'),
+    h(T.Button, null, 'Edit plan'),
+    h(T.Button, { variant: 'ghost' }, 'Cancel'),
+    h(T.Button, { size: 'sm', icon: 'retry' }, 'Retry step'),
+    h(T.Button, { size: 'sm', variant: 'ghost', className: 'td-btn-danger' }, 'Deny'))
+  );
+</script>
+</body>
+</html>

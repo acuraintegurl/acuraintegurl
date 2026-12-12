@@ -1,0 +1,19 @@
+<!-- @dsCard group="Trust" height=190 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Citation — preview</title></head>
+<body>
+<div id="root" class="td-stage"></div>
+<script>
+  var T = window.Tandem, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h('p', { style: { maxWidth: 520, margin: 0 } },
+    'Most AI notetakers moved to per-seat pricing in 2026',
+    h(T.Citation, { n: 1, open: true, source: { domain: 'otter.ai', title: 'Otter pricing: plans for every team', snippet: 'Business: $20 per user per month, billed annually.' } }),
+    ', with business tiers clustering around $20 a month',
+    h(T.Citation, { n: 2, source: { domain: 'fireflies.ai', title: 'Fireflies pricing', snippet: 'Business plan $19/seat/mo annually.' } }),
+    '.')
+  );
+</script>
+</body>
+</html>

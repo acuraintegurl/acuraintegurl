@@ -1,0 +1,21 @@
+<!-- @dsCard group="Agent activity" height=452 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>AgentRun — preview</title></head>
+<body>
+<div id="root" class="td-stage"></div>
+<script>
+  var T = window.Tandem, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h(T.AgentRun, { title: 'Competitor pricing brief', elapsed: 74, live: true, onStop: function () {}, steps: [
+    { label: 'Find the five closest competitors', status: 'done', duration: '0:12' },
+    { label: 'Collect public pricing pages', status: 'done', duration: '0:38', tools: [
+      { name: 'search_web', args: '"AI notetaker pricing 2026"', status: 'done', duration: '2.1s', output: '8 results · kept 5' }] },
+    { label: 'Normalise plans to per-seat monthly', status: 'active', detail: 'Converting annual plans and regional prices', tools: [
+      { name: 'run_code', args: 'normalise.py', status: 'running' }] },
+    { label: 'Draft the brief', status: 'pending' },
+    { label: 'Check every figure has a source', status: 'pending' }] })
+  );
+</script>
+</body>
+</html>

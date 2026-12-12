@@ -1,0 +1,57 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tandem</title>
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--surface); color: var(--ink); font-family: var(--font-sans); overflow: hidden; }
+  .cover { position: relative; height: 288px; overflow: hidden; }
+  .art { position: absolute; top: 0; left: 480px; width: 480px; height: 288px; overflow: hidden; }
+  .art svg { display: block; width: 520px; height: 288px; }
+  .agent { fill: var(--agent); }
+  .human { fill: var(--human); }
+  .deep { fill: var(--ink); }
+  .relief { fill: var(--ink-muted); }
+  .wait { fill: var(--attention); }
+  .done { fill: var(--ink-muted); }
+  .todo { fill: var(--line-strong); }
+  .blk { rx: var(--radius-lg); }
+  .seg { rx: 4px; }
+  .words { position: absolute; left: var(--space-6); bottom: var(--space-6); max-width: 440px; }
+  .name { margin: 0; font-size: 112px; line-height: .9; font-weight: 600; letter-spacing: -0.035em; color: var(--ink); }
+  .tag { margin: var(--space-3) 0 0 4px; font-size: 14px; line-height: 20px; color: var(--ink-muted); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 520 288" width="520" height="288">
+<!--
+  blocks      agent 144×232 slab bled off the top (the identity hue, largest) · ink 200×176 bleeding off the right · human 112×120 · ink-muted 112×88 relief · attention 48×8 once (it only ever means "needs you") ≈ 35% of 960×288
+  arrangement one tall agent slab with satellites; bottoms aligned space-6 above the edge, space-4 gutters
+  pattern     literal motif: the provenance marks (agent disc + human diamond) paired inside the ink block, and the AgentRun segment bar as a row of 5 segments, 2 done · 1 active · 2 to do, "Show the work"
+  scales      sides in space-2 multiples; gutters space-4; segment pitch 64 (space-7 + space-4); corners radius-lg; segments rx 4 (half of space-2)
+-->
+<rect class="agent blk" x="16" y="-16" width="144" height="232" rx="16"/>
+<rect class="wait seg" x="16" y="232" width="48" height="8" rx="4"/>
+<rect class="relief blk" x="176" y="-16" width="112" height="88" rx="16"/>
+<rect class="human blk" x="176" y="88" width="112" height="128" rx="16"/>
+<rect class="deep blk" x="304" y="40" width="232" height="176" rx="16"/>
+<circle class="agent" cx="384" cy="128" r="28"/>
+<rect class="human" x="428" y="108" width="40" height="40" transform="rotate(45 448 128)"/>
+<rect class="done seg" x="176" y="240" width="56" height="8" rx="4"/>
+<rect class="done seg" x="240" y="240" width="56" height="8" rx="4"/>
+<rect class="agent seg" x="304" y="240" width="56" height="8" rx="4"/>
+<rect class="todo seg" x="368" y="240" width="56" height="8" rx="4"/>
+<rect class="todo seg" x="432" y="240" width="56" height="8" rx="4"/>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">Tandem</h1>
+<p class="tag">The design system for products where people and AI work together.</p>
+</div>
+</div>
+</body>
+</html>
