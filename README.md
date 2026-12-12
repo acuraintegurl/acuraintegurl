@@ -8,6 +8,7 @@ A sellable design system for the moments AI products usually get wrong: thinking
 |---|---|
 | `index.html`, `site/` | Waitlist landing page, built with the kit's own live components |
 | `design-system/project/` | The design system source: tokens, 18 React components, guidelines, cover |
+| `tailwind/` | All 18 components as typed React + Tailwind v4 source (Pro tier), with a generated `tandem.css` theme |
 | `examples/agent-workspace.html` | A full, interactive agent-run screen built only from Tandem components (fictional data) |
 | `dist/tandem-sample.zip` | **The free sample** (lead magnet): 10 components, tokens, guidelines, demo page. Attach it to your welcome email |
 | `docs/research.md` | Pattern research across current AI products (Mobbin), the evidence behind every component |
@@ -18,7 +19,7 @@ A sellable design system for the moments AI products usually get wrong: thinking
 | `marketing/content-calendar.md` | 12 drafted posts (4 weeks), LinkedIn and X |
 | `marketing/launch-kit.md` | Store page copy, email sequence, Product Hunt and Figma Community plan |
 | `marketing/images/` | Ready-to-post 1080×1350 images rendered from live components |
-| `scripts/` | `build-site.js` (tokens → site CSS), `render-social.js` (post images) |
+| `scripts/` | `build-site.js` (tokens → site CSS), `build-tailwind.js` (tokens → Tailwind theme), `render-social.js` (post images) |
 | `playground/` | The original practice page |
 
 ## Working on it
@@ -27,6 +28,7 @@ A sellable design system for the moments AI products usually get wrong: thinking
 node scripts/build-site.js      # after any change to design-system/project
 node scripts/build-sample.js    # rebuild the free sample zip
 node scripts/build-figma-tokens.js  # regenerate the Figma token files
+node scripts/build-tailwind.js  # regenerate tailwind/tandem.css from the tokens
 node scripts/render-social.js   # regenerate post images (needs Playwright)
 ```
 

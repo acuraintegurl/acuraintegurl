@@ -1,0 +1,138 @@
+/* Tandem for Tailwind v4 — generated from design-system/project/tokens.json by scripts/build-tailwind.js. Do not edit by hand.
+   Usage (in your main CSS, in this order):
+     @import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap');
+     @import "tailwindcss";
+     @import "./tandem.css";
+     @source "./";   (wherever the Tandem .tsx files live, if Tailwind would not already scan them)
+   Or load Geist with next/font or a <link>; the font stacks fall back to Inter and system-ui.
+   Theme: light by default; dark with class="dark" or data-theme="dark" on any ancestor, or automatically
+   from the OS unless data-theme="light" is set. Rebrand by overriding --td-* tokens after this file. */
+
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+:root, [data-theme="light"] {
+  --td-surface: #f7f6f2;
+  --td-surface-raised: #ffffff;
+  --td-surface-sunken: #efede6;
+  --td-line: #e2dfd6;
+  --td-line-strong: #8f8a7e;
+  --td-ink: #1b1a17;
+  --td-ink-muted: #5f5c54;
+  --td-ink-subtle: #8a867b;
+  --td-on-ink: #f7f6f2;
+  --td-agent: #2f6b5a;
+  --td-agent-soft: #e3efe9;
+  --td-on-agent: #ffffff;
+  --td-human: #b4441a;
+  --td-human-soft: #f8e6dc;
+  --td-attention: #8a5a00;
+  --td-attention-soft: #fbefd5;
+  --td-danger: #b42318;
+  --td-danger-soft: #fdeceb;
+  --td-focus: #2456d6;
+  --td-shadow-pop: 0 1px 2px rgba(27,26,23,0.06), 0 8px 24px rgba(27,26,23,0.08);
+}
+.dark, [data-theme="dark"] {
+  --td-surface: #151513;
+  --td-surface-raised: #1f1f1c;
+  --td-surface-sunken: #0e0e0d;
+  --td-line: #2f2e2a;
+  --td-line-strong: #77736a;
+  --td-ink: #f2f0ea;
+  --td-ink-muted: #a8a499;
+  --td-ink-subtle: #77736a;
+  --td-on-ink: #151513;
+  --td-agent: #6fbfa5;
+  --td-agent-soft: #1a2c26;
+  --td-on-agent: #0d1a16;
+  --td-human: #f2905f;
+  --td-human-soft: #3a2118;
+  --td-attention: #f0b44c;
+  --td-attention-soft: #33270f;
+  --td-danger: #f97066;
+  --td-danger-soft: #3a1614;
+  --td-focus: #7aa2ff;
+  --td-shadow-pop: 0 1px 2px rgba(0,0,0,0.5), 0 8px 24px rgba(0,0,0,0.5);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not(.light) {
+    --td-surface: #151513;
+    --td-surface-raised: #1f1f1c;
+    --td-surface-sunken: #0e0e0d;
+    --td-line: #2f2e2a;
+    --td-line-strong: #77736a;
+    --td-ink: #f2f0ea;
+    --td-ink-muted: #a8a499;
+    --td-ink-subtle: #77736a;
+    --td-on-ink: #151513;
+    --td-agent: #6fbfa5;
+    --td-agent-soft: #1a2c26;
+    --td-on-agent: #0d1a16;
+    --td-human: #f2905f;
+    --td-human-soft: #3a2118;
+    --td-attention: #f0b44c;
+    --td-attention-soft: #33270f;
+    --td-danger: #f97066;
+    --td-danger-soft: #3a1614;
+    --td-focus: #7aa2ff;
+    --td-shadow-pop: 0 1px 2px rgba(0,0,0,0.5), 0 8px 24px rgba(0,0,0,0.5);
+  }
+}
+
+@theme inline {
+  --color-surface: var(--td-surface);
+  --color-surface-raised: var(--td-surface-raised);
+  --color-surface-sunken: var(--td-surface-sunken);
+  --color-line: var(--td-line);
+  --color-line-strong: var(--td-line-strong);
+  --color-ink: var(--td-ink);
+  --color-ink-muted: var(--td-ink-muted);
+  --color-ink-subtle: var(--td-ink-subtle);
+  --color-on-ink: var(--td-on-ink);
+  --color-agent: var(--td-agent);
+  --color-agent-soft: var(--td-agent-soft);
+  --color-on-agent: var(--td-on-agent);
+  --color-human: var(--td-human);
+  --color-human-soft: var(--td-human-soft);
+  --color-attention: var(--td-attention);
+  --color-attention-soft: var(--td-attention-soft);
+  --color-danger: var(--td-danger);
+  --color-danger-soft: var(--td-danger-soft);
+  --color-focus: var(--td-focus);
+  --shadow-pop: var(--td-shadow-pop);
+}
+
+@theme {
+  --font-sans: Geist, "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --text-display: 40px;
+  --text-display--line-height: 44px;
+  --text-title: 22px;
+  --text-title--line-height: 28px;
+  --text-heading: 16px;
+  --text-heading--line-height: 24px;
+  --text-body: 15px;
+  --text-body--line-height: 24px;
+  --text-small: 13px;
+  --text-small--line-height: 20px;
+  --text-label: 12px;
+  --text-label--line-height: 16px;
+  --text-mono: 13px;
+  --text-mono--line-height: 20px;
+  --text-mono-small: 12px;
+  --text-mono-small--line-height: 16px;
+
+  --animate-td-spin: td-spin 0.8s linear infinite;
+  --animate-td-pulse: td-pulse 1.2s ease-in-out infinite;
+  --animate-td-blink: td-blink 1s steps(1) infinite;
+
+  @keyframes td-spin { to { transform: rotate(360deg); } }
+  @keyframes td-pulse { 0%, 80%, 100% { opacity: 0.25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-2px); } }
+  @keyframes td-blink { 50% { opacity: 0; } }
+}
+
+/* Spacing: Tailwind's default 4px step already matches Tandem —
+   space-1 = 1 · space-2 = 2 · space-3 = 3 · space-4 = 4 · space-5 = 6 · space-6 = 8 · space-7 = 12. */
