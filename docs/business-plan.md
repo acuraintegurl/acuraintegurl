@@ -15,7 +15,7 @@ Built on evenings and weekends, sold through social media, with no client work.
 |---|---|---|---|
 | Free sample | $0 | 10 components: ThinkingIndicator, AgentRun, ToolCall, Citation, SourceList, ProvenanceBadge, ApprovalCard, AIError, Button, Badge. Tokens and guidelines. | **Ready**: `dist/tandem-sample.zip` |
 | Core | $149 | All 18 components, Figma library, lifetime updates | Figma library **to build** |
-| Pro | $299 | Core + React/Tailwind code + example app screens | React done; Tailwind version done (`tailwind/`, all 18, pixel-checked); 1 example screen done (`examples/agent-workspace.html`); 2 more screens **to build** |
+| Pro | $299 | Core + React/Tailwind code + example app screens | React done; Tailwind version done (`tailwind/`, all 18, pixel-checked); 3 example screens done (`examples/agent-workspace.html`, plus Tailwind `draft-review` and `agent-inbox`) |
 | Team | $699 | Pro for up to 10 seats, client-work licence | Licence drafted (`docs/license-draft.md`), needs review |
 
 **Founding offer:** the first 100 buyers get Pro for $99, which means lower prices for early buyers who get everything as it ships. Raise the price at each milestone ($99 → $149 → $199 → $299).

@@ -78,6 +78,15 @@ components/
   usage-meter.tsx        UsageMeter
 ```
 
+## Example screens
+
+`examples/` holds two full screens built only from these components and Tailwind utilities. Copy them as starting points:
+
+- `draft-review.tsx`: co-writing a document. Provenance on every paragraph, a provenance meter, streamed suggestions with accept or reject, a choice prompt, and a source check.
+- `agent-inbox.tsx`: a team's background agents. Approvals by risk, live runs that can be stopped, an estimated long task, failures that keep finished work, and credit limits.
+
+Both use `[&>section]:max-w-none` on their containers to let cards fill a column. That's the pattern to use when a component's default max width is too narrow for your layout. Built versions are in the repo's `examples/` folder (`npm run build:examples`).
+
 **Differences from the plain-CSS version:**
 
 - Button has a `danger` variant. Use it in place of the `td-btn-danger` class.

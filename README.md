@@ -10,6 +10,8 @@ A sellable design system for the moments AI products usually get wrong: thinking
 | `design-system/project/` | The design system source: tokens, 18 React components, guidelines, cover |
 | `tailwind/` | All 18 components as typed React + Tailwind v4 source (Pro tier), with a generated `tandem.css` theme |
 | `examples/agent-workspace.html` | A full, interactive agent-run screen built only from Tandem components (fictional data) |
+| `examples/draft-review.html` | Tailwind example: co-writing a document with an agent, with provenance on every paragraph. Source: `tailwind/examples/draft-review.tsx` |
+| `examples/agent-inbox.html` | Tailwind example: a team's background agents, covering approvals, live runs, failures and credit limits. Source: `tailwind/examples/agent-inbox.tsx` |
 | `dist/tandem-sample.zip` | **The free sample** (lead magnet): 10 components, tokens, guidelines, demo page. Attach it to your welcome email |
 | `docs/research.md` | Pattern research across current AI products (Mobbin), the evidence behind every component |
 | `docs/business-plan.md` | Products, pricing, revenue math, stack, 13-week timeline, risks |
@@ -29,6 +31,8 @@ node scripts/build-site.js      # after any change to design-system/project
 node scripts/build-sample.js    # rebuild the free sample zip
 node scripts/build-figma-tokens.js  # regenerate the Figma token files
 node scripts/build-tailwind.js  # regenerate tailwind/tandem.css from the tokens
+npm install && npm run build:examples  # rebuild the Tailwind example pages
+npm run typecheck               # strict TypeScript check of tailwind/
 node scripts/render-social.js   # regenerate post images (needs Playwright)
 ```
 

@@ -1,0 +1,8 @@
+/* CSS entry for the example pages. In your app this is your own main CSS file. */
+@import "tailwindcss";
+@import "../tandem.css";
+@source "../";
+
+@layer base {
+  body { @apply bg-surface font-sans text-body text-ink antialiased; }
+}
