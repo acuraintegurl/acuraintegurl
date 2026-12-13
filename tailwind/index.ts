@@ -16,3 +16,8 @@ export { FeedbackBar, type FeedbackBarProps } from './components/feedback-bar';
 export { FollowUps, type FollowUpsProps } from './components/follow-ups';
 export { AIError, type AIErrorProps } from './components/ai-error';
 export { UsageMeter, type UsageMeterProps } from './components/usage-meter';
+export { AutonomyControl, type AutonomyControlProps, type AutonomyLevel } from './components/autonomy-control';
+export { ActionReceipt, type ActionReceiptProps } from './components/action-receipt';
+export { ProvenanceMeter, type ProvenanceMeterProps } from './components/provenance-meter';
+export { SuggestionBlock, type SuggestionBlockProps } from './components/suggestion-block';
+export { MemoryNotice, type MemoryNoticeProps } from './components/memory-notice';

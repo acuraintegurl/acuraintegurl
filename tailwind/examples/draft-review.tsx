@@ -3,8 +3,8 @@
 // Built only from Tandem components and Tailwind utilities. Company, people and sources are fictional.
 import * as React from 'react';
 import {
-  Badge, Button, ChoicePrompt, Citation, FeedbackBar, FollowUps, Message, PromptInput, ProvenanceBadge,
-  SourceList, StreamingText, ThinkingIndicator, cn, type ProvenanceKind, type Source,
+  Badge, Button, ChoicePrompt, Citation, FeedbackBar, FollowUps, MemoryNotice, Message, PromptInput, ProvenanceBadge,
+  ProvenanceMeter, SourceList, SuggestionBlock, ThinkingIndicator, cn, type ProvenanceKind, type Source,
 } from '..';
 
 const SOURCES: Source[] = [
@@ -14,7 +14,7 @@ const SOURCES: Source[] = [
 ];
 
 type Kind = ProvenanceKind;
-interface Para { id: string; kind: Kind; text: string }
+interface Para { id: string; kind: Kind; text: string; prev?: Para }
 
 const START: Para[] = [
   { id: 'p1', kind: 'edited', text: 'From March 1, every Notewise plan is priced per seat. You pay for the people who use Notewise, not for how many meetings they record.' },
@@ -54,27 +54,16 @@ type Entry =
   | { id: number; k: 'agent'; text: string; feedback?: boolean }
   | { id: number; k: 'user'; text: string }
   | { id: number; k: 'choice' }
-  | { id: number; k: 'follow' };
+  | { id: number; k: 'follow' }
+  | { id: number; k: 'memory'; text: string };
 type NewEntry = Entry extends infer E ? (E extends Entry ? Omit<E, 'id'> : never) : never;
 
-/** Share of the document by who wrote it: the provenance meter in the header. */
-function ProvenanceMeter({ paras }: { paras: Para[] }) {
-  const done = paras.filter((p) => p.kind !== 'suggested');
-  const total = done.reduce((n, p) => n + words(p.text), 0) || 1;
-  const share = (k: Kind) => Math.round((100 * done.filter((p) => p.kind === k).reduce((n, p) => n + words(p.text), 0)) / total);
-  const parts = [
-    { k: 'generated' as const, label: 'AI-generated', cls: 'bg-agent', pct: share('generated') },
-    { k: 'edited' as const, label: 'Edited by you', cls: 'bg-human/55', pct: share('edited') },
-    { k: 'human' as const, label: 'Written by you', cls: 'bg-human', pct: share('human') },
-  ];
+/** Who wrote the draft, in words. Pending suggestions are not counted until accepted. */
+function Meter({ paras }: { paras: Para[] }) {
+  const count = (k: Kind) => paras.filter((p) => p.kind === k).reduce((n, p) => n + words(p.text), 0);
   return (
-    <div className="hidden min-w-[260px] flex-col gap-1 md:flex" aria-label="Who wrote this draft">
-      <div className="flex h-1.5 gap-0.5 overflow-hidden rounded-full" aria-hidden="true">
-        {parts.map((p) => <span key={p.k} className={cn('h-full transition-[width] duration-400 motion-reduce:transition-none', p.cls)} style={{ width: `${p.pct}%` }} />)}
-      </div>
-      <div className="flex gap-3 font-mono text-mono-small text-ink-muted tabular-nums">
-        {parts.map((p) => <span key={p.k} className="flex items-center gap-1"><i className={cn('size-1.5 rounded-full', p.cls)} />{p.label} {p.pct}%</span>)}
-      </div>
+    <div className="hidden w-[380px] md:block">
+      <ProvenanceMeter compact generated={count('generated')} edited={count('edited')} human={count('human')} />
     </div>
   );
 }
@@ -86,13 +75,26 @@ function Paragraph({ p, streaming, chars, onAccept, onReject, onChange }: {
   const [editing, setEditing] = React.useState(false);
   const [draft, setDraft] = React.useState(p.text);
   const suggested = p.kind === 'suggested';
-  const rail = suggested ? '' : p.kind === 'generated' ? 'border-agent' : 'border-human';
+  const rail = p.kind === 'generated' ? 'border-agent' : 'border-human';
   const save = () => { setEditing(false); if (draft.trim() !== p.text) onChange(draft.trim()); };
+  if (suggested) {
+    return (
+      <SuggestionBlock
+        streaming={streaming}
+        reason={streaming ? undefined : 'Cites your pricing FAQ'}
+        original={p.prev ? plain(p.prev.text) : undefined}
+        onAccept={onAccept}
+        onReject={onReject}
+      >
+        {streaming ? plain(p.text).slice(0, chars) : <p className="m-0 text-[17px] leading-7"><Cited text={p.text} /></p>}
+      </SuggestionBlock>
+    );
+  }
   return (
-    <div className={cn('group flex flex-col gap-2', suggested ? 'rounded-md border border-dashed border-agent bg-agent-soft/50 p-4' : cn('border-l-2 pl-4', rail))}>
+    <div className={cn('group flex flex-col gap-2 border-l-2 pl-4', rail)}>
       <div className="flex min-h-7 items-center gap-2">
-        <ProvenanceBadge kind={p.kind} label={suggested ? (streaming ? 'AI is writing…' : 'AI suggestion') : undefined} />
-        {!suggested && !editing ? (
+        <ProvenanceBadge kind={p.kind} />
+        {!editing ? (
           <Button size="sm" variant="ghost" className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100" onClick={() => { setDraft(p.text); setEditing(true); }}>Edit</Button>
         ) : null}
       </div>
@@ -109,15 +111,9 @@ function Paragraph({ p, streaming, chars, onAccept, onReject, onChange }: {
         </div>
       ) : (
         <div className="text-[17px] leading-7">
-          {suggested && streaming ? <StreamingText text={plain(p.text).slice(0, chars)} streaming /> : <p className="m-0"><Cited text={p.text} /></p>}
+          <p className="m-0"><Cited text={p.text} /></p>
         </div>
       )}
-      {suggested && !streaming ? (
-        <div className="flex flex-wrap gap-2">
-          <Button size="sm" variant="primary" icon="check" onClick={onAccept}>Accept</Button>
-          <Button size="sm" variant="danger" onClick={onReject}>Reject</Button>
-        </div>
-      ) : null}
     </div>
   );
 }
@@ -129,7 +125,7 @@ export function DraftReview() {
     { id: 2, k: 'choice' },
   ]);
   const [thinking, setThinking] = React.useState<{ step: string; started: number } | null>(null);
-  const [stream, setStream] = React.useState<{ chars: number; total: number } | null>(null);
+  const [stream, setStream] = React.useState<{ chars: number; total: number; rewrite: boolean } | null>(null);
   const seq = React.useRef(3);
   const timers = React.useRef<number[]>([]);
   const threadRef = React.useRef<HTMLDivElement>(null);
@@ -144,7 +140,9 @@ export function DraftReview() {
     if (!stream) return;
     if (stream.chars >= stream.total) {
       setStream(null);
-      push({ k: 'agent', text: 'Added a closing paragraph to the draft as a suggestion. Accept it, edit it after accepting, or ask me for changes.' }, { k: 'follow' });
+      push({ k: 'agent', text: stream.rewrite
+        ? 'Rewrote the closing paragraph. Your current version is shown crossed out above the suggestion. Reject it to keep yours.'
+        : 'Added a closing paragraph to the draft as a suggestion. Accept it, edit it after accepting, or ask me for changes.' }, { k: 'follow' });
       return;
     }
     const id = window.setTimeout(() => setStream((s) => s && { ...s, chars: Math.min(s.total, s.chars + 3) }), 18);
@@ -159,11 +157,15 @@ export function DraftReview() {
   };
   const writeClosing = (key: string) => {
     const text = CLOSING[key];
-    setParas((ps) => [...ps.filter((p) => p.id !== 'close'), { id: 'close', kind: 'suggested', text }]);
-    setStream({ chars: 0, total: plain(text).length });
+    setParas((ps) => {
+      const prev = ps.find((p) => p.id === 'close');
+      return [...ps.filter((p) => p.id !== 'close'), { id: 'close', kind: 'suggested', text, prev }];
+    });
+    setStream({ chars: 0, total: plain(text).length, rewrite: paras.some((p) => p.id === 'close') });
   };
   const choose = (label: string) => {
     const key = CHOICES.find((c) => c.label === label)?.key ?? 'reassure';
+    push({ k: 'memory', text: `Closing paragraphs in customer emails should ${label.charAt(0).toLowerCase()}${label.slice(1)}.` });
     think(['Reading your draft', 'Checking the pricing FAQ', 'Writing the closing paragraph'], () => writeClosing(key));
   };
   const follow = (t: string) => {
@@ -187,12 +189,14 @@ export function DraftReview() {
     }
   };
   const accept = (id: string) => {
-    setParas((ps) => ps.map((p) => (p.id === id ? { ...p, kind: 'generated' } : p)));
+    setParas((ps) => ps.map((p) => (p.id === id ? { ...p, kind: 'generated', prev: undefined } : p)));
     push({ k: 'agent', text: 'Accepted. The paragraph is now marked AI-generated. If you edit it, it becomes Edited by you.' }, { k: 'follow' });
   };
   const reject = (id: string) => {
-    setParas((ps) => ps.filter((p) => p.id !== id));
-    push({ k: 'agent', text: 'Removed the suggestion. Want a different direction?' }, { k: 'choice' });
+    const prev = paras.find((p) => p.id === id)?.prev;
+    setParas((ps) => (prev ? ps.map((p) => (p.id === id ? prev : p)) : ps.filter((p) => p.id !== id)));
+    if (prev) push({ k: 'agent', text: 'Kept your previous version.' }, { k: 'follow' });
+    else push({ k: 'agent', text: 'Removed the suggestion. Want a different direction?' }, { k: 'choice' });
   };
   const change = (id: string, text: string) =>
     setParas((ps) => ps.map((p) => (p.id === id ? { ...p, text, kind: p.kind === 'generated' ? 'edited' : p.kind } : p)));
@@ -210,7 +214,7 @@ export function DraftReview() {
         <h1 className="m-0 min-w-0 truncate text-heading font-semibold">Per-seat pricing announcement</h1>
         <Badge>Draft</Badge>
         <span className="flex-1" />
-        <ProvenanceMeter paras={paras} />
+        <Meter paras={paras} />
         <Button size="sm" icon="retry" onClick={() => window.dispatchEvent(new Event('tandem-replay'))}>Replay demo</Button>
       </header>
       <div className="grid min-h-0 lg:grid-cols-[minmax(0,1fr)_420px]">
@@ -250,6 +254,7 @@ export function DraftReview() {
                   <p><Cited text={e.text} /></p>
                 </Message>
               );
+              if (e.k === 'memory') return <MemoryNotice key={e.id} updated memory={e.text} agentName="The writing assistant" onForget={() => {}} />;
               if (e.k === 'choice') return (
                 <ChoicePrompt key={e.id} agentName="Writing assistant" question="What should the closing paragraph do?" options={CHOICES} onSubmit={(o) => choose(o.label)} onSkip={() => choose(CHOICES[0].label)} />
               );

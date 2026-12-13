@@ -1,0 +1,15 @@
+<!-- @dsCard group="Trust" height=300 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>SuggestionBlock — preview</title></head>
+<body>
+<div id="root" class="td-stage"></div>
+<script>
+  var T = window.Tandem, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h(T.SuggestionBlock, { reason: 'Shorter, and cites your pricing FAQ', original: 'If you are already on an annual plan, nothing changes until your renewal date, and we will email you 30 days before anything moves.', onAccept: function () {}, onReject: function () {}, onEdit: function () {} },
+      'Already on an annual plan? Your price stays the same until renewal. Reply to this email with any questions.')
+  );
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 // Built only from Tandem components and Tailwind utilities. Companies, people and numbers are fictional.
 import * as React from 'react';
 import {
-  AIError, AgentRun, ApprovalCard, Badge, Button, ChoicePrompt, ThinkingIndicator, UsageMeter, cn,
+  AIError, ActionReceipt, AgentRun, ApprovalCard, AutonomyControl, Badge, Button, ChoicePrompt, ThinkingIndicator, UsageMeter, cn,
   type AgentStep, type ToolCallProps,
 } from '..';
 
@@ -12,7 +12,8 @@ interface Run extends RunDef { at: number; elapsed: number }
 type DoneItem =
   | { id: string; t: 'done'; run: Run; when: string }
   | { id: string; t: 'failed'; run: Run; reason: string; when: string; stoppedByYou?: boolean }
-  | { id: string; t: 'limit'; when: string };
+  | { id: string; t: 'limit'; when: string }
+  | { id: string; t: 'receipt'; agent: string; title: string; when: string; undo: number };
 
 const CHURN: RunDef = {
   id: 'churn', title: 'Weekly churn report', agent: 'Analytics agent',
@@ -79,6 +80,7 @@ function Item({ agent, when, children, fading }: { agent: string; when: string; 
 export function AgentInbox() {
   const [running, setRunning] = React.useState<Run[]>([{ ...CHURN, at: 2, elapsed: 74 }]);
   const [done, setDone] = React.useState<DoneItem[]>([
+    { id: 'arch', t: 'receipt', agent: 'Support agent', title: 'Archived 112 resolved tickets', when: '5 min ago', undo: 0 },
     { id: 'crm-f', t: 'failed', run: { ...CRM, at: 2, elapsed: 48 }, reason: 'The CRM rejected the request: its API token expired yesterday.', when: '12 min ago' },
     { id: 'lim', t: 'limit', when: '40 min ago' },
     { id: 'tags-d', t: 'done', run: TAGS, when: '1 h ago' },
@@ -87,6 +89,7 @@ export function AgentInbox() {
   const [resolved, setResolved] = React.useState<string[]>([]);
   const [transcribe, setTranscribe] = React.useState<number | null>(0.34);
   const credits = 8120;
+  const [perms, setPerms] = React.useState(false);
 
   // Advance every running agent one step at a time; move finished runs to Done.
   React.useEffect(() => {
@@ -128,10 +131,17 @@ export function AgentInbox() {
         <span className="text-[13px] leading-5 text-ink-muted">Acme Design workspace · 4 agents</span>
         <span className="flex-1" />
         <Button size="sm" icon="retry" onClick={() => window.dispatchEvent(new Event('tandem-replay'))}>Replay demo</Button>
+        <Button size="sm" aria-expanded={perms} onClick={() => setPerms(!perms)}>Agent permissions</Button>
         <Button size="sm" variant="primary" icon="plus" onClick={() => start(SAMPLE)}>New task</Button>
       </header>
 
       <div className="mx-auto flex max-w-[1320px] flex-col gap-8 px-6 py-8">
+        {perms ? (
+          <div className="grid gap-4 md:grid-cols-2 [&>fieldset]:max-w-none">
+            <AutonomyControl agentName="the Ops agent" value="risky" alwaysAsk={['payments and refunds', 'deleting records', 'emailing customers']} />
+            <AutonomyControl agentName="the Support agent" value="auto" alwaysAsk={['payments and refunds', 'closing tickets marked urgent']} />
+          </div>
+        ) : null}
         <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,360px)] md:items-end">
           <div className="flex flex-col gap-1">
             <p className="m-0 text-title font-semibold">{open ? `${open} ${open === 1 ? 'thing needs' : 'things need'} you` : 'You are all caught up'}</p>
@@ -165,7 +175,7 @@ export function AgentInbox() {
                   description="Moves every Nordics account from Priya to Jonas, as asked in #sales-ops."
                   action={{ tool: 'crm.update', target: '38 accounts · field: owner', preview: 'Priya Raman → Jonas Berg' }}
                   rememberLabel="Always allow owner changes"
-                  onApprove={() => resolve('crm-update')}
+                  onApprove={() => resolve('crm-update', () => setDone((d) => [{ id: 'own', t: 'receipt', agent: 'Ops agent', title: 'Moved 38 Nordics accounts from Priya to Jonas', when: 'just now', undo: 30 }, ...d]))}
                   onDeny={() => resolve('crm-update')}
                   onEdit={() => resolve('crm-update')}
                 />
@@ -205,6 +215,11 @@ export function AgentInbox() {
               if (d.t === 'done') return (
                 <Item key={d.id} agent={d.run.agent} when={d.when}>
                   <AgentRun title={d.run.title} steps={toSteps(d.run, 'done')} elapsed={d.run.elapsed} defaultOpen={false} />
+                </Item>
+              );
+              if (d.t === 'receipt') return (
+                <Item key={d.id} agent={d.agent} when={d.when}>
+                  <ActionReceipt title={d.title} agent={d.agent} time={d.when} undoSeconds={d.undo} undoneTitle="Undone. All 38 accounts are back with Priya." onUndo={() => {}} onView={() => {}} />
                 </Item>
               );
               if (d.t === 'limit') return (

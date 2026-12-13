@@ -7,8 +7,8 @@ A sellable design system for the moments AI products usually get wrong: thinking
 | Path | What |
 |---|---|
 | `index.html`, `site/` | Waitlist landing page, built with the kit's own live components |
-| `design-system/project/` | The design system source: tokens, 18 React components, guidelines, cover |
-| `tailwind/` | All 18 components as typed React + Tailwind v4 source (Pro tier), with a generated `tandem.css` theme |
+| `design-system/project/` | The design system source: tokens, 23 React components, guidelines, cover |
+| `tailwind/` | All 23 components as typed React + Tailwind v4 source (Pro tier), with a generated `tandem.css` theme |
 | `examples/agent-workspace.html` | A full, interactive agent-run screen built only from Tandem components (fictional data) |
 | `examples/draft-review.html` | Tailwind example: co-writing a document with an agent, with provenance on every paragraph. Source: `tailwind/examples/draft-review.tsx` |
 | `examples/ai-sdk-chat.html` | Tailwind example: the Vercel AI SDK adapter rendering every message part and tool state, including approvals |
@@ -16,7 +16,7 @@ A sellable design system for the moments AI products usually get wrong: thinking
 | `dist/tandem-sample.zip` | **The free sample** (lead magnet): 10 components, tokens, guidelines, demo page. Attach it to your welcome email |
 | `docs/research.md` | Pattern research across current AI products (Mobbin), the evidence behind every component |
 | `docs/business-plan.md` | Products, pricing, revenue math, stack, 13-week timeline, risks |
-| `docs/figma-build-guide.md` | Step-by-step spec for building the Figma library: variables, styles, icons, all 18 components, QA, publishing |
+| `docs/figma-build-guide.md` | Step-by-step spec for building the Figma library: variables, styles, icons, all 23 components, QA, publishing |
 | `design-system/figma/` | Token files (W3C format) to import as Figma variables, with Light and Dark modes |
 | `docs/license-draft.md` | Plain-language licence terms for each tier (get it reviewed) |
 | `marketing/content-calendar.md` | 12 drafted posts (4 weeks), LinkedIn and X |

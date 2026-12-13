@@ -42,7 +42,7 @@ The rule: teach one pattern per post. Show the bad version, explain why, show th
 ### Fri: behind the scenes
 > 10 years designing products in-house and as a consultant. This is the first time I've made something to sell instead of something for a client.
 >
-> It's an AI-first design system: the 18 components ordinary design systems don't have. Thinking states, agent runs, approvals, citations, errors.
+> It's an AI-first design system: the 23 components ordinary design systems don't have. Thinking states, agent runs, approvals, citations, errors.
 >
 > Building it in public, evenings and weekends. Free sample for anyone who wants it 👇
 

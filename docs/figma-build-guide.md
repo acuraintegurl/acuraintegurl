@@ -18,13 +18,14 @@ Create one file, **Tandem**, with these pages, in this order:
 | `Read me` | Principles, voice, how to use variables and modes (copy from `design-system/project/README.md`) |
 | `Foundations` | Colour swatches in both modes, type scale, spacing, radius, the shadow, icons |
 | `Basics` | Button, Badge, Icon |
-| `Trust` | ProvenanceBadge, Citation, SourceList |
+| `Trust` | ProvenanceBadge, ProvenanceMeter, SuggestionBlock, MemoryNotice, Citation, SourceList |
 | `Agent activity` | ThinkingIndicator, StreamingText, AgentRun, ToolCall |
 | `Input` | PromptInput, ModelPicker |
 | `Human in the loop` | ApprovalCard, ChoicePrompt |
+| `Control` | AutonomyControl, ActionReceipt |
 | `Conversation` | Message, FeedbackBar, FollowUps |
 | `States` | AIError, UsageMeter |
-| `Examples` | Full screens (start with the agent workspace in `examples/agent-workspace.html`) |
+| `Examples` | Full screens: `examples/agent-workspace.html`, `draft-review.html`, `agent-inbox.html`, `ai-sdk-chat.html` |
 | `Changelog` | One line per published version |
 
 The page groups match the component groups in the design system, so the docs, code and Figma all read the same way.
@@ -119,9 +120,9 @@ Build one private component, `.Focus ring`: a frame with no fill and a 2px `focu
 
 ## 3. Icons
 
-16 icons, drawn on a **24×24** grid with a **1.75px** stroke, round caps and joins, no fill. The exact paths are in `bundle.js` (the `PATHS` object). Paste each path into an SVG and import it, so the icons match the code exactly.
+19 icons, drawn on a **24×24** grid with a **1.75px** stroke, round caps and joins, no fill. The exact paths are in `bundle.js` (the `PATHS` object). Paste each path into an SVG and import it, so the icons match the code exactly.
 
-`check` `x` `chevron` `down` `up` `plus` `clip` `mic` `alert` `copy` `retry` `thumb` `arrow` `clock` `globe` `pause`
+`check` `x` `chevron` `down` `up` `plus` `clip` `mic` `alert` `copy` `retry` `thumb` `arrow` `clock` `globe` `pause` `undo` `bookmark` `shield`
 
 - One component per icon: `Icon/check` and so on. Bind the stroke to a colour variable; default to `ink`.
 - Components use them at **16px** (12, 14 and 18 in a few places). Set constraints to **Scale** so the stroke scales with the icon. At 16px it renders at about 1.17px, which is correct.
@@ -136,6 +137,7 @@ Build in this order. Later components nest earlier ones, and the first ten are t
 
 **Free sample:** 1 Button · 2 Badge · 3 ProvenanceBadge · 4 ToolCall · 5 ThinkingIndicator · 6 AgentRun · 7 Citation · 8 SourceList · 9 ApprovalCard · 10 AIError
 **Full kit:** 11 StreamingText · 12 ModelPicker · 13 PromptInput · 14 ChoicePrompt · 15 Message · 16 FeedbackBar · 17 FollowUps · 18 UsageMeter
+**Trust layer:** 19 AutonomyControl · 20 ActionReceipt · 21 ProvenanceMeter · 22 SuggestionBlock · 23 MemoryNotice
 
 Notation: *padding* is vertical/horizontal. "Hug" and "Fill" are auto-layout sizing. Colours are variable names.
 
@@ -354,6 +356,51 @@ State = Normal, Low, Full.
 - Top row: label 14/20 semibold (Fill) · Badge (Low = Attention "Running low", Full = Danger "Limit reached") · percent in mono-small.
 - Track: 6px, `radius-pill`, `surface-sunken`. Bar: Normal `ink` · Low `attention` · Full `danger`.
 - Note row, space-between: "640 of 1,000 credits · resets Jan 1" (13/20 `ink-muted`) + an optional Button sm.
+
+### 19. AutonomyControl
+
+Property: Level = Ask, Risky (default), Auto. Boolean: Always-ask note.
+- A card: vertical, max width 560, padding `space-3`/`space-4`/`space-4`, gap `space-2`, radius `radius-lg`, 1px `line`, fill `surface-raised`.
+- Title row: `shield` 16 in `agent` + "How much can the agent do on its own?" 16/24 semibold.
+- Three choice rows, built exactly like ChoicePrompt options (reuse that sub-component). Add a level meter at the right of each label: three bars 6×12, radius 2, gap 2. On = `agent` fill; off = `surface-sunken` fill with a 1px inside `line-strong` stroke. Ask = 1 on, Risky = 2, Auto = 3.
+- Selected row: 2px `ink` (1px stroke plus 1px inner shadow), as in ChoicePrompt.
+- Note: `pause` 14 in `attention` + 13/20 `ink-muted` "Always asks first, at any level: " followed by the list in `ink` medium.
+
+### 20. ActionReceipt
+
+State = Undoable, Expired, Undone, Final (no undo).
+- A row card: horizontal, max width 560, padding `space-3`/`space-4`, gap `space-3`, radius `radius-lg`, 1px `line`, fill `surface-raised`, clip content.
+- Icon disc: 24, `radius-pill`, `agent-soft` fill, `check` 14 in `agent`. Undone: `surface-sunken` fill, `undo` 14 in `ink-muted`.
+- Text (Fill): title 14/20 medium; meta 12/16 `ink-muted` "Ops agent · just now". Expired adds " · Can no longer be undone".
+- Ghost Button sm "View" + quiet Button sm with `undo` icon, "Undo" and a mono-small "10s".
+- Undoable only: a timer line, 2px high, along the bottom edge, `agent`, width = time left. Prototype it with Smart Animate to 0 over 10s.
+
+### 21. ProvenanceMeter
+
+Property: Compact = off/on.
+- Card (off): vertical, max width 400, padding `space-3`/`space-4`, gap `space-2`, radius `radius-lg`, 1px `line`, fill `surface-raised`. Top row: "Who wrote this" 14/20 semibold (Fill) + word count in mono-small `ink-muted`.
+- Compact: no card and no top row, gap `space-1`.
+- Bar: 6 high, `radius-pill`, `surface-sunken` track, clip content, 2px gaps between segments. AI-generated = `agent`; Edited by you = `human` at **55% opacity**; Written by you = `human`.
+- Legend: wrap, gap `space-1`/`space-3`, 12/16 `ink-muted`. Key marks match ProvenanceBadge: a 7px circle for AI, 6px diamonds for both human kinds. Percent in mono-small `ink`.
+
+### 22. SuggestionBlock
+
+State = Pending, Streaming, Accepted, Rejected. Booleans: Reason, Original, Edit button.
+- Pending/Streaming: vertical, max width 640, padding `space-3`/`space-4`, gap `space-2`, radius `radius-md`, **1px dashed** `agent`, fill `agent-soft` at 50%.
+- Head: outlined agent Badge with mark ("AI suggestion" / "AI is writing…") + reason 12/16 `ink-muted`.
+- Original: 14/22 `ink-muted`, strikethrough.
+- Body: 15/24 `ink`. Streaming shows the caret from StreamingText and hides the actions.
+- Actions: primary sm Accept (`check`), quiet sm "Edit first", ghost sm Reject in `danger`.
+- Accepted: no fill, no radius, no padding except 16 left, a solid 2px `agent` left border only, filled agent Badge "AI-generated".
+- Rejected: 1px dashed `line`, no fill. The body is replaced by `x` 14 + "Suggestion rejected. The original text stays." 13/20 `ink-muted`.
+
+### 23. MemoryNotice
+
+State = Saved, Updated, Forgotten.
+- Hug-width row: padding `space-1`/`space-1`/`space-1`/`space-3` (Forgotten: right `space-3`), gap `space-2`, radius `radius-md`, fill `surface-sunken`, 13/20.
+- `bookmark` 14 in `agent` (Forgotten: `x` in `ink-muted`).
+- Text: "Remembered: " or "Memory updated: " in `ink-muted`, then the memory in `ink`.
+- Ghost Buttons sm, **height 24**: "Manage" (optional), "Forget". Forgotten hides both and reads "Forgotten. The agent won't use this again."
 
 ---
 

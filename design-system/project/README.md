@@ -62,10 +62,11 @@ Motion only tells you something is alive: pulsing dots, a spinner, a streaming c
 | Group | Components |
 |---|---|
 | Basics | Button, Badge |
-| Trust | ProvenanceBadge, Citation, SourceList |
+| Trust | ProvenanceBadge, ProvenanceMeter, SuggestionBlock, MemoryNotice, Citation, SourceList |
 | Agent activity | ThinkingIndicator, StreamingText, AgentRun, ToolCall |
 | Input | PromptInput, ModelPicker |
 | Human in the loop | ApprovalCard, ChoicePrompt |
+| Control | AutonomyControl, ActionReceipt |
 | Conversation | Message, FeedbackBar, FollowUps |
 | States | AIError, UsageMeter |
 
@@ -80,4 +81,6 @@ They come from a review of thinking, agent-progress, citation, prompt-input, app
 - **Citations** range from side panels to bare link lists to source cards, and few show the exact supporting snippet. → `Citation` with a snippet card, plus `SourceList`.
 - **Approvals** are mostly generic modals that summarise the action rather than showing it. → `ApprovalCard` with a literal preview and a risk level.
 - **Errors** are often "An error occurred. Retry" with no cause, and the partial work is lost. → `AIError`, which keeps completed steps.
-- **Provenance** (who made this?) is almost entirely missing. → `ProvenanceBadge` and the `agent`/`human` colour pair.
+- **Provenance** (who made this?) is almost entirely missing. → `ProvenanceBadge` and the `agent`/`human` colour pair, plus `ProvenanceMeter` for whole documents and `SuggestionBlock` for AI changes that aren't accepted yet.
+- **Autonomy** is all or nothing in most products: approve every step, or let the agent do anything. → `AutonomyControl` with three levels and a list of actions that always need approval, and `ActionReceipt`, so unattended actions leave an undoable record.
+- **Memory** is usually invisible, which makes people distrust it. → `MemoryNotice` says what was saved at the moment it's saved, with Forget one click away.

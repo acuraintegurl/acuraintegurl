@@ -20,6 +20,17 @@ const exportStart = js.indexOf('Object.assign(Tandem, {');
 const exportEnd = js.indexOf('});', exportStart) + 3;
 if (exportStart < 0) throw new Error('export block not found in bundle.js');
 js = js.slice(0, exportStart) + 'Object.assign(Tandem, { ' + SAMPLE.map((n) => `${n}: ${n}`).join(', ') + ', Icon: Icon });' + js.slice(exportEnd);
+// Strip the source of every section whose components are all outside the sample, so the paid
+// components are not shipped in the free zip (unexported code can still be read and re-exported).
+const sectionRe = /\n  \/\* ---------- ([^*]+?) ---------- \*\/\n/g;
+const marks = [...js.matchAll(sectionRe)].map((m) => ({ at: m.index, names: m[1].split('/').map((x) => x.trim()) }));
+const tail = js.indexOf('\n  var Tandem = window.Tandem');
+if (!marks.length || tail < 0) throw new Error('section markers not found in bundle.js');
+for (let i = marks.length - 1; i >= 0; i--) {
+  if (marks[i].names.some((n) => SAMPLE.includes(n))) continue;
+  const end = i + 1 < marks.length ? marks[i + 1].at : js.indexOf('\n  var Tandem = window.Tandem');
+  js = js.slice(0, marks[i].at) + js.slice(end);
+}
 js = js.replace(/^\/\* @ds-bundle:.*\*\/\n/, `/* Tandem free sample — ${SAMPLE.length} components. Full kit: Core, Pro and Team licences. */\n`);
 fs.writeFileSync(path.join(out, 'tandem.js'), js);
 fs.copyFileSync(path.join(root, 'site', 'tokens.css'), path.join(out, 'tokens.css'));

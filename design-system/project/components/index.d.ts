@@ -1,7 +1,7 @@
 import type * as React from 'react';
 
 type Tone = 'neutral' | 'agent' | 'human' | 'attention' | 'danger';
-type IconName = 'check' | 'x' | 'chevron' | 'down' | 'up' | 'plus' | 'clip' | 'mic' | 'alert' | 'copy' | 'retry' | 'thumb' | 'arrow' | 'clock' | 'globe' | 'pause';
+type IconName = 'check' | 'x' | 'chevron' | 'down' | 'up' | 'plus' | 'clip' | 'mic' | 'alert' | 'copy' | 'retry' | 'thumb' | 'arrow' | 'clock' | 'globe' | 'pause' | 'undo' | 'bookmark' | 'shield';
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   /** primary = ink fill, once per view. Default quiet. */
@@ -164,6 +164,51 @@ export interface UsageMeterProps {
   onAction?: () => void;
 }
 export declare function UsageMeter(props: UsageMeterProps): React.ReactElement;
+
+export interface AutonomyControlProps {
+  agentName?: string;
+  /** Default 'risky'. Never default a new agent to 'auto'. */
+  value?: 'ask' | 'risky' | 'auto';
+  onChange?: (level: 'ask' | 'risky' | 'auto') => void;
+  /** Actions that always need approval, at every level. */
+  alwaysAsk?: string[];
+}
+export declare function AutonomyControl(props: AutonomyControlProps): React.ReactElement;
+
+export interface ActionReceiptProps {
+  /** The result, with real numbers. */
+  title: string;
+  agent?: string;
+  time?: string;
+  /** Seconds Undo stays available. Default 10. */
+  undoSeconds?: number;
+  /** Omit for actions that can't be reversed. */
+  onUndo?: () => void;
+  undoneTitle?: string;
+  onView?: () => void;
+  viewLabel?: string;
+}
+export declare function ActionReceipt(props: ActionReceiptProps): React.ReactElement;
+
+export interface ProvenanceMeterProps { generated?: number; edited?: number; human?: number; unit?: string; label?: string; compact?: boolean }
+export declare function ProvenanceMeter(props: ProvenanceMeterProps): React.ReactElement;
+
+export interface SuggestionBlockProps {
+  children: React.ReactNode;
+  reason?: string;
+  /** The text being replaced, shown struck through. */
+  original?: string;
+  streaming?: boolean;
+  decision?: 'accepted' | 'rejected' | null;
+  acceptLabel?: string;
+  onAccept?: () => void;
+  onReject?: () => void;
+  onEdit?: () => void;
+}
+export declare function SuggestionBlock(props: SuggestionBlockProps): React.ReactElement;
+
+export interface MemoryNoticeProps { memory: string; updated?: boolean; agentName?: string; onForget?: () => void; onView?: () => void }
+export declare function MemoryNotice(props: MemoryNoticeProps): React.ReactElement;
 
 export interface IconProps { name: IconName; size?: number; className?: string }
 export declare function Icon(props: IconProps): React.ReactElement;

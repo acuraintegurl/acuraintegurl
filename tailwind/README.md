@@ -1,6 +1,6 @@
 # Tandem for Tailwind
 
-All 18 Tandem components as typed React + Tailwind CSS v4 source files. Copy them into your app and own them, the same way shadcn/ui works. No runtime dependencies beyond React 18+.
+All 23 Tandem components as typed React + Tailwind CSS v4 source files. Copy them into your app and own them, the same way shadcn/ui works. No runtime dependencies beyond React 18+.
 
 They look and behave the same as the plain-CSS version in `design-system/project/components/`. Every component was rendered in light and dark against that version and pixel-diffed. The only differences are 1–4 anti-aliased text pixels. The same check covered hover, focus, selected and expanded states, and approve/deny.
 

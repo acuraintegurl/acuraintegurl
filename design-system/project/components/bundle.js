@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"Tandem","components":[{"name":"Button"},{"name":"Badge"},{"name":"ProvenanceBadge"},{"name":"ThinkingIndicator"},{"name":"StreamingText"},{"name":"AgentRun"},{"name":"ToolCall"},{"name":"Citation"},{"name":"SourceList"},{"name":"PromptInput"},{"name":"ModelPicker"},{"name":"ApprovalCard"},{"name":"ChoicePrompt"},{"name":"Message"},{"name":"FeedbackBar"},{"name":"FollowUps"},{"name":"AIError"},{"name":"UsageMeter"}]} */
+/* @ds-bundle: {"format":4,"namespace":"Tandem","components":[{"name":"Button"},{"name":"Badge"},{"name":"ProvenanceBadge"},{"name":"ThinkingIndicator"},{"name":"StreamingText"},{"name":"AgentRun"},{"name":"ToolCall"},{"name":"Citation"},{"name":"SourceList"},{"name":"PromptInput"},{"name":"ModelPicker"},{"name":"ApprovalCard"},{"name":"ChoicePrompt"},{"name":"Message"},{"name":"FeedbackBar"},{"name":"FollowUps"},{"name":"AIError"},{"name":"UsageMeter"},{"name":"AutonomyControl"},{"name":"ActionReceipt"},{"name":"ProvenanceMeter"},{"name":"SuggestionBlock"},{"name":"MemoryNotice"}]} */
 (function () {
   var React = window.React;
   var h = React.createElement, useState = React.useState, useEffect = React.useEffect;
@@ -23,7 +23,10 @@
     arrow: 'M5 12h14M13 6l6 6-6 6',
     clock: 'M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z',
     globe: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9z',
-    pause: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM10 9v6M14 9v6'
+    pause: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM10 9v6M14 9v6',
+    undo: 'M4 11a8 8 0 1 1 2.3 5.7M4 5v6h6',
+    bookmark: 'M7 4h10v16l-5-4-5 4z',
+    shield: 'M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z'
   };
 
   function Icon(p) {
@@ -335,11 +338,101 @@
         props.actionLabel ? h(Button, { size: 'sm', onClick: props.onAction }, props.actionLabel) : null));
   }
 
+  /* ---------- AutonomyControl ---------- */
+  var LEVELS = [
+    { id: 'ask', label: 'Ask before every action', desc: 'Nothing happens until you approve it. Best while you are getting to know the agent.' },
+    { id: 'risky', label: 'Ask only for risky actions', desc: 'Reads, searches and drafts run on their own. Anything that changes data or contacts people waits for you.' },
+    { id: 'auto', label: 'Act, then tell me', desc: 'Runs everything it is allowed to and sends you a receipt you can undo.' }
+  ];
+  var autoSeq = 0;
+  function AutonomyControl(props) {
+    var sn = useState(function () { autoSeq += 1; return 'td-auto-' + autoSeq; }), name = sn[0];
+    var sv = useState(props.value || 'risky'), val = sv[0], setVal = sv[1];
+    var always = props.alwaysAsk || [];
+    return h('fieldset', { className: 'td-autonomy' },
+      h('legend', { className: 'td-autonomy-title' }, h(Icon, { name: 'shield' }), 'How much can ' + (props.agentName || 'the agent') + ' do on its own?'),
+      LEVELS.map(function (l, i) {
+        return h('label', { key: l.id, className: 'td-choice' },
+          h('input', { type: 'radio', name: name, checked: val === l.id, onChange: function () { setVal(l.id); if (props.onChange) props.onChange(l.id); } }),
+          h('span', { className: 'td-choice-label' }, l.label,
+            h('span', { className: 'td-level', 'aria-hidden': true }, [0, 1, 2].map(function (j) { return h('i', { key: j, className: j <= i ? 'td-level-on' : '' }); }))),
+          h('span', { className: 'td-choice-desc' }, l.desc));
+      }),
+      always.length ? h('p', { className: 'td-autonomy-note' }, h(Icon, { name: 'pause', size: 14 }), h('span', null, 'Always asks first, at any level: ', h('strong', null, always.join(', ')), '.')) : null);
+  }
+
+  /* ---------- ActionReceipt ---------- */
+  function ActionReceipt(props) {
+    var total = props.undoSeconds == null ? 10 : props.undoSeconds;
+    var sl = useState(total), left = sl[0], setLeft = sl[1];
+    var su = useState(false), undone = su[0], setUndone = su[1];
+    useEffect(function () {
+      if (undone || left <= 0 || !props.onUndo) return undefined;
+      var id = setInterval(function () { setLeft(function (s) { return s - 1; }); }, 1000);
+      return function () { clearInterval(id); };
+    }, [undone, left > 0]);
+    var canUndo = !!props.onUndo && !undone && left > 0;
+    return h('div', { className: cx('td-receipt', undone && 'td-receipt-undone'), role: 'status' },
+      h('span', { className: 'td-receipt-ico', 'aria-hidden': true }, h(Icon, { name: undone ? 'undo' : 'check', size: 14 })),
+      h('div', { className: 'td-receipt-body' },
+        h('p', { className: 'td-receipt-title' }, undone ? (props.undoneTitle || 'Undone') : props.title),
+        h('p', { className: 'td-receipt-meta' }, [props.agent, props.time].filter(Boolean).join(' · ') + (props.onUndo && !undone && left <= 0 ? ' · Can no longer be undone' : ''))),
+      props.onView && !undone ? h(Button, { size: 'sm', variant: 'ghost', onClick: props.onView }, props.viewLabel || 'View') : null,
+      canUndo ? h(Button, { size: 'sm', icon: 'undo', onClick: function () { setUndone(true); props.onUndo(); } }, 'Undo', h('span', { className: 'td-num', 'aria-label': left + ' seconds left' }, left + 's')) : null,
+      canUndo ? h('span', { className: 'td-receipt-timer', 'aria-hidden': true }, h('i', { style: { width: (100 * left / total) + '%' } })) : null);
+  }
+
+  /* ---------- ProvenanceMeter ---------- */
+  function ProvenanceMeter(props) {
+    var parts = [
+      { k: 'generated', label: 'AI-generated', n: props.generated || 0 },
+      { k: 'edited', label: 'Edited by you', n: props.edited || 0 },
+      { k: 'human', label: 'Written by you', n: props.human || 0 }
+    ];
+    var total = parts.reduce(function (a, p) { return a + p.n; }, 0) || 1;
+    var pcts = parts.map(function (p) { return Math.round(100 * p.n / total); });
+    var summary = parts.map(function (p, i) { return p.label + ' ' + pcts[i] + '%'; }).join(', ');
+    return h('div', { className: cx('td-pmeter', props.compact && 'td-pmeter-compact'), role: 'img', 'aria-label': (props.label || 'Who wrote this') + ': ' + summary },
+      props.compact ? null : h('div', { className: 'td-pmeter-top' }, h('span', { className: 'td-grow' }, props.label || 'Who wrote this'), h('span', { className: 'td-num' }, total === 1 && !parts.some(function (p) { return p.n; }) ? '' : total.toLocaleString() + ' ' + (props.unit || 'words'))),
+      h('div', { className: 'td-pmeter-bar', 'aria-hidden': true }, parts.map(function (p, i) { return pcts[i] ? h('span', { key: p.k, className: 'td-pmeter-' + p.k, style: { width: pcts[i] + '%' } }) : null; })),
+      h('div', { className: 'td-pmeter-legend', 'aria-hidden': true }, parts.map(function (p, i) {
+        return h('span', { key: p.k }, h('i', { className: 'td-pmeter-key td-pmeter-key-' + p.k }), p.label, h('span', { className: 'td-num' }, pcts[i] + '%'));
+      })));
+  }
+
+  /* ---------- SuggestionBlock ---------- */
+  function SuggestionBlock(props) {
+    var sd = useState(props.decision || null), decision = sd[0], setDecision = sd[1];
+    function decide(d, cb) { setDecision(d); if (cb) cb(); }
+    return h('section', { className: cx('td-suggest', decision && 'td-suggest-' + decision), 'aria-label': 'AI suggestion' },
+      h('div', { className: 'td-suggest-head' },
+        h(Badge, { tone: 'agent', mark: 'agent', outline: !decision }, decision === 'accepted' ? 'AI-generated' : props.streaming ? 'AI is writing…' : 'AI suggestion'),
+        props.reason && !decision ? h('span', { className: 'td-suggest-reason' }, props.reason) : null),
+      props.original != null && !decision ? h('p', { className: 'td-suggest-original' }, h('span', { className: 'td-sr' }, 'Replaces: '), props.original) : null,
+      decision === 'rejected' ? h('p', { className: 'td-suggest-status', role: 'status' }, h(Icon, { name: 'x', size: 14 }), 'Suggestion rejected. ' + (props.original != null ? 'The original text stays.' : 'Nothing was added.'))
+        : h('div', { className: 'td-suggest-body' }, props.streaming ? h(StreamingText, { text: props.children, streaming: true }) : props.children),
+      decision || props.streaming ? null : h('div', { className: 'td-suggest-actions' },
+        h(Button, { size: 'sm', variant: 'primary', icon: 'check', onClick: function () { decide('accepted', props.onAccept); } }, props.acceptLabel || 'Accept'),
+        props.onEdit ? h(Button, { size: 'sm', onClick: props.onEdit }, 'Edit first') : null,
+        h(Button, { size: 'sm', variant: 'ghost', className: 'td-btn-danger', onClick: function () { decide('rejected', props.onReject); } }, 'Reject')));
+  }
+
+  /* ---------- MemoryNotice ---------- */
+  function MemoryNotice(props) {
+    var sf = useState(false), forgotten = sf[0], setForgotten = sf[1];
+    return h('div', { className: cx('td-memory', forgotten && 'td-memory-forgotten'), role: 'status' },
+      h(Icon, { name: forgotten ? 'x' : 'bookmark', size: 14 }),
+      h('span', { className: 'td-memory-text' }, forgotten ? 'Forgotten. ' + (props.agentName || 'The agent') + ' won’t use this again.' : h('span', null, h('span', { className: 'td-memory-lead' }, props.updated ? 'Memory updated: ' : 'Remembered: '), props.memory)),
+      !forgotten && props.onView ? h(Button, { size: 'sm', variant: 'ghost', onClick: props.onView }, 'Manage') : null,
+      !forgotten ? h(Button, { size: 'sm', variant: 'ghost', onClick: function () { setForgotten(true); if (props.onForget) props.onForget(); } }, 'Forget') : null);
+  }
+
   var Tandem = window.Tandem || (window.Tandem = {});
   Object.assign(Tandem, {
     Button: Button, Badge: Badge, ProvenanceBadge: ProvenanceBadge, ThinkingIndicator: ThinkingIndicator, StreamingText: StreamingText,
     AgentRun: AgentRun, ToolCall: ToolCall, Citation: Citation, SourceList: SourceList, PromptInput: PromptInput, ModelPicker: ModelPicker,
     ApprovalCard: ApprovalCard, ChoicePrompt: ChoicePrompt, Message: Message, FeedbackBar: FeedbackBar, FollowUps: FollowUps,
-    AIError: AIError, UsageMeter: UsageMeter, Icon: Icon
+    AIError: AIError, UsageMeter: UsageMeter, AutonomyControl: AutonomyControl, ActionReceipt: ActionReceipt,
+    ProvenanceMeter: ProvenanceMeter, SuggestionBlock: SuggestionBlock, MemoryNotice: MemoryNotice, Icon: Icon
   });
 })();

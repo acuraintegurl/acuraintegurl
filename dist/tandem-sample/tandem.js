@@ -23,7 +23,10 @@
     arrow: 'M5 12h14M13 6l6 6-6 6',
     clock: 'M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z',
     globe: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9z',
-    pause: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM10 9v6M14 9v6'
+    pause: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM10 9v6M14 9v6',
+    undo: 'M4 11a8 8 0 1 1 2.3 5.7M4 5v6h6',
+    bookmark: 'M7 4h10v16l-5-4-5 4z',
+    shield: 'M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z'
   };
 
   function Icon(p) {
@@ -89,11 +92,6 @@
       h(Dots), h('span', { className: 'td-think-label' }, label),
       level === 'narrated' && props.step ? [h('span', { key: 's', className: 'td-think-sep', 'aria-hidden': true }, '·'), h('span', { key: 't' }, props.step)] : null,
       level === 'narrated' ? h('span', { className: 'td-num', 'aria-label': sec + ' seconds' }, fmt(sec)) : null);
-  }
-
-  /* ---------- StreamingText ---------- */
-  function StreamingText(props) {
-    return h('p', { className: 'td-stream', 'aria-busy': props.streaming ? 'true' : 'false' }, props.text, props.streaming ? h('span', { className: 'td-caret', 'aria-hidden': true }) : null);
   }
 
   /* ---------- ToolCall ---------- */
@@ -176,52 +174,6 @@
     }));
   }
 
-  /* ---------- ModelPicker ---------- */
-  function ModelPicker(props) {
-    var models = props.models || [];
-    var so = useState(!!props.defaultOpen), open = so[0], setOpen = so[1];
-    var sv = useState(props.value || (models[0] && models[0].id)), val = sv[0], setVal = sv[1];
-    var cur = models.filter(function (m) { return m.id === val; })[0] || {};
-    return h('div', { className: 'td-picker' },
-      h('button', { type: 'button', className: 'td-chip', 'aria-haspopup': 'listbox', 'aria-expanded': open, onClick: function () { setOpen(!open); } }, cur.name || 'Model', h(Icon, { name: 'down', size: 14 })),
-      open ? h('ul', { className: 'td-menu', role: 'listbox', 'aria-label': 'Model' }, models.map(function (m) {
-        var sel = m.id === val;
-        return h('li', { key: m.id },
-          h('button', { type: 'button', role: 'option', 'aria-selected': sel, className: 'td-option', onClick: function () { setVal(m.id); setOpen(false); if (props.onChange) props.onChange(m.id); } },
-            h('span', { className: 'td-option-name' }, m.name, m.badge ? h(Badge, { tone: 'agent' }, m.badge) : null),
-            sel ? h(Icon, { name: 'check' }) : null,
-            m.description ? h('span', { className: 'td-option-desc' }, m.description) : null));
-      })) : null);
-  }
-
-  /* ---------- PromptInput ---------- */
-  function PromptInput(props) {
-    var sv = useState(props.defaultValue || ''), val = sv[0], setVal = sv[1];
-    var sa = useState(props.attachments || []), files = sa[0], setFiles = sa[1];
-    var sm = useState((props.modes || []).map(function (m) { return !!m.active; })), on = sm[0], setOn = sm[1];
-    var busy = !!props.busy;
-    function submit() { if (busy) { if (props.onStop) props.onStop(); return; } if (!val.trim()) return; if (props.onSubmit) props.onSubmit(val); setVal(''); }
-    return h('div', { className: 'td-prompt' },
-      files.length ? h('div', { className: 'td-attach-row' }, files.map(function (f, i) {
-        return h('span', { key: f.name + i, className: 'td-attach' },
-          h('span', { className: 'td-attach-kind' }, f.kind || 'file'), f.name,
-          h('button', { type: 'button', className: 'td-iconbtn', 'aria-label': 'Remove ' + f.name, onClick: function () { setFiles(files.filter(function (_, j) { return j !== i; })); } }, h(Icon, { name: 'x', size: 12 })));
-      })) : null,
-      h('textarea', { className: 'td-textarea', rows: 2, value: val, placeholder: props.placeholder || 'Ask anything', 'aria-label': props.placeholder || 'Message',
-        onChange: function (e) { setVal(e.target.value); },
-        onKeyDown: function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); submit(); } } }),
-      h('div', { className: 'td-prompt-bar' },
-        h('button', { type: 'button', className: 'td-iconbtn', 'aria-label': 'Add files or connectors' }, h(Icon, { name: 'plus' })),
-        (props.modes || []).map(function (m, i) {
-          return h('button', { key: m.label, type: 'button', className: 'td-chip', 'aria-pressed': on[i], onClick: function () { var n = on.slice(); n[i] = !n[i]; setOn(n); } }, m.icon ? h(Icon, { name: m.icon, size: 14 }) : null, m.label);
-        }),
-        h('span', { className: 'td-grow' }),
-        props.models ? h(ModelPicker, { models: props.models, value: props.model }) : null,
-        h('button', { type: 'button', className: 'td-iconbtn', 'aria-label': 'Dictate' }, h(Icon, { name: 'mic' })),
-        h('button', { type: 'button', className: 'td-send', 'aria-label': busy ? 'Stop generating' : 'Send', disabled: !busy && !val.trim(), onClick: submit },
-          busy ? h('span', { className: 'td-stop-sq' }) : h(Icon, { name: 'up' }))));
-  }
-
   /* ---------- ApprovalCard ---------- */
   var RISK = { low: ['neutral', 'Low impact'], medium: ['attention', 'Changes data'], high: ['danger', 'Irreversible'] };
   function ApprovalCard(props) {
@@ -245,64 +197,6 @@
           h(Button, { size: 'sm', variant: 'primary', onClick: function () { decide('approved', props.onApprove); } }, props.approveLabel || 'Approve')));
   }
 
-  /* ---------- ChoicePrompt ---------- */
-  var choiceSeq = 0;
-  function ChoicePrompt(props) {
-    var sn = useState(function () { choiceSeq += 1; return 'td-choice-' + choiceSeq; }), name = sn[0];
-    var opts = props.options || [];
-    var sv = useState(null), val = sv[0], setVal = sv[1];
-    var ss = useState(false), sent = ss[0], setSent = ss[1];
-    return h('section', { className: 'td-card' },
-      h('div', { className: 'td-card-body' },
-        h('div', { className: 'td-msg-who' }, h('span', { className: 'td-avatar', 'aria-hidden': true }, h('i')), props.agentName || 'Agent', h('span', { className: 'td-muted', style: { fontWeight: 400 } }, 'is asking')),
-        h('h3', { className: 'td-card-title', id: name + '-q' }, props.question),
-        sent ? h('p', { className: 'td-card-text', role: 'status' }, 'You chose: ' + opts[val].label)
-          : h('fieldset', { className: 'td-choices', 'aria-labelledby': name + '-q' }, opts.map(function (o, i) {
-            return h('label', { key: i, className: 'td-choice' },
-              h('input', { type: 'radio', name: name, checked: val === i, onChange: function () { setVal(i); } }),
-              h('span', { className: 'td-choice-label' }, o.label, o.recommended ? h(Badge, { tone: 'agent', mark: 'agent' }, 'Recommended') : null),
-              o.description ? h('span', { className: 'td-choice-desc' }, o.description) : null);
-          }))),
-      sent ? null : h('div', { className: 'td-card-foot' },
-        h(Button, { size: 'sm', variant: 'ghost', onClick: props.onSkip }, 'Let the agent decide'),
-        h('span', { className: 'td-grow' }),
-        h(Button, { size: 'sm', variant: 'primary', disabled: val === null, onClick: function () { setSent(true); if (props.onSubmit) props.onSubmit(opts[val]); } }, 'Continue')));
-  }
-
-  /* ---------- Message ---------- */
-  function Message(props) {
-    var user = props.role === 'user';
-    return h('article', { className: cx('td-msg', user && 'td-msg-user') },
-      user ? null : h('div', { className: 'td-msg-who' }, h('span', { className: 'td-avatar', 'aria-hidden': true }, h('i')), props.author || 'Assistant', props.time ? h('span', { className: 'td-num' }, props.time) : null, props.provenance ? h(ProvenanceBadge, { kind: props.provenance }) : null),
-      h('div', { className: 'td-msg-body' }, props.children),
-      props.footer ? h('div', { className: 'td-msg-foot' }, props.footer) : null);
-  }
-
-  /* ---------- FeedbackBar ---------- */
-  function FeedbackBar(props) {
-    var sr = useState(props.rating || null), rating = sr[0], setRating = sr[1];
-    var sx = useState(null), reason = sx[0], setReason = sx[1];
-    var reasons = props.reasons || ['Not accurate', 'Missed the point', 'Too long', 'Unsafe or wrong tone'];
-    function rate(r) { var n = rating === r ? null : r; setRating(n); setReason(null); if (props.onRate) props.onRate(n); }
-    return h('div', { className: 'td-feedback' },
-      h('div', { className: 'td-row', style: { gap: '2px' } },
-        h('button', { type: 'button', className: 'td-iconbtn', 'aria-label': 'Copy response', onClick: props.onCopy }, h(Icon, { name: 'copy' })),
-        h('button', { type: 'button', className: 'td-iconbtn', 'aria-label': 'Regenerate', onClick: props.onRetry }, h(Icon, { name: 'retry' })),
-        h('button', { type: 'button', className: 'td-iconbtn', 'aria-label': 'Good response', 'aria-pressed': rating === 'up', onClick: function () { rate('up'); } }, h(Icon, { name: 'thumb' })),
-        h('button', { type: 'button', className: 'td-iconbtn td-down', 'aria-label': 'Bad response', 'aria-pressed': rating === 'down', onClick: function () { rate('down'); } }, h(Icon, { name: 'thumb' }))),
-      rating === 'down' && !reason ? h('div', { className: 'td-reasons', role: 'group', 'aria-label': 'What went wrong?' },
-        h('span', { className: 'td-thanks' }, 'What went wrong?'),
-        reasons.map(function (r) { return h('button', { key: r, type: 'button', className: 'td-chip', onClick: function () { setReason(r); if (props.onReason) props.onReason(r); } }, r); })) : null,
-      (rating === 'up' || reason) ? h('span', { className: 'td-thanks', role: 'status' }, h(Icon, { name: 'check', size: 14 }), 'Thanks. This helps tune future answers.') : null);
-  }
-
-  /* ---------- FollowUps ---------- */
-  function FollowUps(props) {
-    return h('nav', { className: 'td-follows', 'aria-label': props.label || 'Suggested next' },
-      h('span', { className: 'td-follows-label' }, props.label || 'Suggested next'),
-      (props.items || []).map(function (t) { return h('button', { key: t, type: 'button', className: 'td-follow', onClick: function () { if (props.onPick) props.onPick(t); } }, h(Icon, { name: 'arrow', size: 14 }), t); }));
-  }
-
   /* ---------- AIError ---------- */
   function AIError(props) {
     var kind = props.kind || 'failed';
@@ -317,22 +211,6 @@
       h('div', { className: 'td-error-foot' },
         props.primaryLabel ? h(Button, { size: 'sm', variant: 'primary', icon: kind === 'limit' ? null : 'retry', onClick: props.onPrimary }, props.primaryLabel) : null,
         props.secondaryLabel ? h(Button, { size: 'sm', onClick: props.onSecondary }, props.secondaryLabel) : null));
-  }
-
-  /* ---------- UsageMeter ---------- */
-  function UsageMeter(props) {
-    var used = props.used || 0, limit = props.limit || 1, unit = props.unit || 'credits';
-    var ratio = Math.min(1, used / limit), pct = Math.round(ratio * 100);
-    var state = ratio >= 1 ? 'full' : ratio >= 0.8 ? 'warn' : 'ok';
-    return h('div', { className: cx('td-usage', state !== 'ok' && 'td-usage-' + state) },
-      h('div', { className: 'td-usage-top' }, h('span', { className: 'td-grow' }, props.label || 'Usage'),
-        state === 'warn' ? h(Badge, { tone: 'attention' }, 'Running low') : state === 'full' ? h(Badge, { tone: 'danger' }, 'Limit reached') : null,
-        h('span', { className: 'td-num' }, pct + '%')),
-      h('div', { className: 'td-track', role: 'meter', 'aria-valuemin': 0, 'aria-valuemax': limit, 'aria-valuenow': used, 'aria-label': (props.label || 'Usage') + ': ' + used + ' of ' + limit + ' ' + unit },
-        h('div', { className: 'td-fill', style: { width: pct + '%' } })),
-      h('div', { className: 'td-usage-note' },
-        h('span', null, used.toLocaleString() + ' of ' + limit.toLocaleString() + ' ' + unit + (props.resets ? ' · resets ' + props.resets : '')),
-        props.actionLabel ? h(Button, { size: 'sm', onClick: props.onAction }, props.actionLabel) : null));
   }
 
   var Tandem = window.Tandem || (window.Tandem = {});

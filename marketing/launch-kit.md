@@ -4,7 +4,7 @@
 
 **Title:** Tandem: the AI-first design system (Figma + React)
 
-**Subtitle:** 18 components for the moments AI products usually get wrong.
+**Subtitle:** 23 components for the moments AI products usually get wrong.
 
 **Description:**
 > Your design system has buttons and forms. It doesn't have a thinking state that tells people what's happening, an agent run they can follow and stop, an approval card that shows exactly what the AI is about to do, or an error that keeps the work that already finished.
@@ -12,7 +12,7 @@
 > Tandem does. It's built from a review of how leading AI products handle these moments, and from 10+ years of shipping product in-house and as a consultant.
 >
 > **Includes**
-> - 18 components: ThinkingIndicator, AgentRun, ToolCall, Citation, SourceList, ProvenanceBadge, PromptInput, ModelPicker, ApprovalCard, ChoicePrompt, Message, StreamingText, FeedbackBar, FollowUps, AIError, UsageMeter, Button, Badge
+> - 23 components: ThinkingIndicator, AgentRun, ToolCall, Citation, SourceList, ProvenanceBadge, ProvenanceMeter, SuggestionBlock, MemoryNotice, AutonomyControl, ActionReceipt, PromptInput, ModelPicker, ApprovalCard, ChoicePrompt, Message, StreamingText, FeedbackBar, FollowUps, AIError, UsageMeter, Button, Badge
 > - Light and dark themes; every text colour passes WCAG AA
 > - Usage guidelines for every component: when to use it, what to write, what to avoid
 > - Pro: React components plus a Tailwind version

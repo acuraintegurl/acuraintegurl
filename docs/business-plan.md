@@ -14,8 +14,8 @@ Built on evenings and weekends, sold through social media, with no client work.
 | Tier | Price | Contents | Status |
 |---|---|---|---|
 | Free sample | $0 | 10 components: ThinkingIndicator, AgentRun, ToolCall, Citation, SourceList, ProvenanceBadge, ApprovalCard, AIError, Button, Badge. Tokens and guidelines. | **Ready**: `dist/tandem-sample.zip` |
-| Core | $149 | All 18 components, Figma library, lifetime updates | Figma library **to build** |
-| Pro | $299 | Core + React/Tailwind code + example app screens | React done; Tailwind version done (`tailwind/`, all 18, pixel-checked); 3 example screens done (`examples/agent-workspace.html`, plus Tailwind `draft-review` and `agent-inbox`) |
+| Core | $149 | All 23 components, Figma library, lifetime updates | Figma library **to build** |
+| Pro | $299 | Core + React/Tailwind code + example app screens | React done; Tailwind version done (`tailwind/`, all 23, pixel-checked); AI SDK adapter done; 4 example screens done (`agent-workspace`, plus Tailwind `draft-review`, `agent-inbox`, `ai-sdk-chat`) |
 | Team | $699 | Pro for up to 10 seats, client-work licence | Licence drafted (`docs/license-draft.md`), needs review |
 
 **Founding offer:** the first 100 buyers get Pro for $99, which means lower prices for early buyers who get everything as it ships. Raise the price at each milestone ($99 → $149 → $199 → $299).
@@ -44,7 +44,7 @@ The free sample's job is to collect emails. It has to be good enough that people
 | 1–2 | **Validate** | Landing page live, waitlist connected, 6 posts out, 100+ emails |
 | 3–6 | **Figma library v1** | The 10 sample components in Figma with variants and auto-layout; free sample delivered by email |
 | 7–8 | **Early access** | Lemon Squeezy page live at the $99 founding price; waitlist emailed |
-| 9–12 | **Complete the kit** | All 18 in Figma, Tailwind version, 3 example screens; price goes to $149 |
+| 9–12 | **Complete the kit** | All 23 in Figma, Tailwind version, 4 example screens; price goes to $149 |
 | 13+ | **Public launch** | Product Hunt, Figma Community, a launch thread; price goes to $199 and then $299 |
 
 ## Weekly rhythm

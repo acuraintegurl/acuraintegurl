@@ -1,0 +1,17 @@
+<!-- @dsCard group="Control" height=250 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>ActionReceipt — preview</title></head>
+<body>
+<div id="root" class="td-stage"></div>
+<script>
+  var T = window.Tandem, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h('div', { style: { display: 'flex', flexDirection: 'column', gap: 12 } },
+      h(T.ActionReceipt, { title: 'Moved 38 CRM accounts from Priya to Jonas', agent: 'Ops agent', time: 'just now', undoSeconds: 10, onUndo: function () {}, onView: function () {} }),
+      h(T.ActionReceipt, { title: 'Archived 112 resolved tickets', agent: 'Support agent', time: '2 min ago', undoSeconds: 0, onUndo: function () {}, onView: function () {} }),
+      h(T.ActionReceipt, { title: 'Tagged 48 new tickets', agent: 'Support agent', time: '1 h ago' }))
+  );
+</script>
+</body>
+</html>

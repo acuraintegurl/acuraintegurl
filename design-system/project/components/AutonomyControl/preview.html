@@ -1,0 +1,14 @@
+<!-- @dsCard group="Control" height=460 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>AutonomyControl — preview</title></head>
+<body>
+<div id="root" class="td-stage"></div>
+<script>
+  var T = window.Tandem, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+    h(T.AutonomyControl, { agentName: 'the Ops agent', value: 'risky', alwaysAsk: ['payments', 'deleting records', 'emailing customers'] })
+  );
+</script>
+</body>
+</html>
