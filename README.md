@@ -14,7 +14,7 @@ A sellable design system for the moments AI products usually get wrong: thinking
 | `examples/draft-review.html` | Tailwind example: co-writing a document with an agent, with provenance on every paragraph. Source: `tailwind/examples/draft-review.tsx` |
 | `examples/ai-sdk-chat.html` | Tailwind example: the Vercel AI SDK adapter rendering every message part and tool state, including approvals |
 | `examples/agent-inbox.html` | Tailwind example: a team's background agents, covering approvals, live runs, failures and credit limits. Source: `tailwind/examples/agent-inbox.tsx` |
-| `dist/tandem-sample.zip` | **The free sample** (lead magnet): 10 components, tokens, guidelines, demo page. Attach it to your welcome email |
+| `dist/tandem-sample.zip` | **The free sample** (lead magnet): 11 components, tokens, guidelines, demo page. Attach it to your welcome email |
 | `docs/research.md` | Pattern research across current AI products (Mobbin), the evidence behind every component |
 | `docs/business-plan.md` | Products, pricing, revenue math, stack, 13-week timeline, risks |
 | `docs/figma-build-guide.md` | Step-by-step spec for building the Figma library: variables, styles, icons, all 23 components, QA, publishing |
@@ -48,5 +48,5 @@ Open `index.html` in a browser to preview. To publish the site, enable GitHub Pa
 1. Connect the waitlist: paste your email tool's form endpoint into `WAITLIST_ENDPOINT` in `site/landing.js`.
 2. Check the name "Tandem" (trademark, domain, store) and buy the domain.
 3. Read your employment contract's IP and outside-work clauses.
-4. Build the Figma library with `docs/figma-build-guide.md`, starting with the 10 free-sample components.
+4. Build the Figma library with `docs/figma-build-guide.md`, starting with the 11 free-sample components.
 5. Have the licence terms in `docs/license-draft.md` reviewed before you sell.

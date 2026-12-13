@@ -65,7 +65,7 @@ Chat UI code is now free and good. **Nobody should pay for a message bubble, a p
 - Keep **Core at $149** but make it clearly the **Figma library plus guidance**. That's the part with no free alternative, and the buyer is a designer.
 - **Pro ($299)** adds code. The trust-layer components and the adapter justify the step up for teams already using a free kit.
 - Consider a **trust-layer-only pack (~$79)** later for developers who already use shadcn and only want components 19–23 plus the adapter.
-- Keep the **free sample** for reach, but make sure it includes one trust-layer component, so the difference shows. Swapping in ActionReceipt for SourceList is a good candidate.
+- The **free sample** now includes ActionReceipt (11 components), so the trust layer shows up in the free tier. Neither free kit has an undo receipt.
 
 ## Verdict
 

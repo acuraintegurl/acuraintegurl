@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Builds the free sample (the lead magnet): 10 components, tokens, guidelines and a demo page,
+// Builds the free sample (the lead magnet): 11 components, tokens, guidelines and a demo page,
 // as dist/tandem-sample/ and dist/tandem-sample.zip. Run: node scripts/build-site.js && node scripts/build-sample.js
 const fs = require('fs');
 const path = require('path');
@@ -8,7 +8,7 @@ const { execFileSync } = require('child_process');
 const root = path.join(__dirname, '..');
 const ds = path.join(root, 'design-system', 'project');
 const out = path.join(root, 'dist', 'tandem-sample');
-const SAMPLE = ['Button', 'Badge', 'ProvenanceBadge', 'ThinkingIndicator', 'AgentRun', 'ToolCall', 'Citation', 'SourceList', 'ApprovalCard', 'AIError'];
+const SAMPLE = ['Button', 'Badge', 'ProvenanceBadge', 'ThinkingIndicator', 'AgentRun', 'ToolCall', 'Citation', 'SourceList', 'ApprovalCard', 'AIError', 'ActionReceipt'];
 
 fs.rmSync(path.join(root, 'dist'), { recursive: true, force: true });
 fs.mkdirSync(path.join(out, 'guidelines'), { recursive: true });

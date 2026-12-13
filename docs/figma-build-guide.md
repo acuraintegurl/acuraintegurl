@@ -2,9 +2,9 @@
 
 How to build the Tandem Figma library so it matches the code exactly. Every measurement here comes from `design-system/project/components/bundle.css`. If the two ever disagree, the code is right; fix the guide.
 
-**Order of work:** set up the file → import variables → text and effect styles → icons → the 10 free-sample components → the other 13 → example screens → publish.
+**Order of work:** set up the file → import variables → text and effect styles → icons → the 11 free-sample components → the other 12 → example screens → publish.
 
-**Rough time at 5–8 hrs a week:** setup and foundations 1 weekend · free sample 2–3 weekends · remaining 13 components 3–4 weekends · screens and publishing 1 weekend.
+**Rough time at 5–8 hrs a week:** setup and foundations 1 weekend · free sample 2–3 weekends · remaining 12 components 3–4 weekends · screens and publishing 1 weekend.
 
 **Fast start:** `design-system/figma/sheet.html` renders every component in its main states, light and dark, as 106 labelled frames (`Button / Primary`, `ApprovalCard / High`, …). Open it locally, import it with the html.to.design plugin, then use the imported layers as tracing references: rebuild each one with auto layout and variables using the specs below, and check your component against the frame beside it. The sheet uses the live components, so it can't drift from the code. Don't publish the imported layers themselves: they have no auto layout or variables.
 
@@ -135,11 +135,11 @@ Build one private component, `.Focus ring`: a frame with no fill and a 2px `focu
 
 ## 4. Components
 
-Build in this order. Later components nest earlier ones, and the first ten are the free sample.
+Build in this order. Later components nest earlier ones, The first ten are the free sample, plus ActionReceipt (20), which is in the sample so people see the trust layer. Build it straight after AIError.
 
-**Free sample:** 1 Button · 2 Badge · 3 ProvenanceBadge · 4 ToolCall · 5 ThinkingIndicator · 6 AgentRun · 7 Citation · 8 SourceList · 9 ApprovalCard · 10 AIError
+**Free sample:** 1 Button · 2 Badge · 3 ProvenanceBadge · 4 ToolCall · 5 ThinkingIndicator · 6 AgentRun · 7 Citation · 8 SourceList · 9 ApprovalCard · 10 AIError · 20 ActionReceipt
 **Full kit:** 11 StreamingText · 12 ModelPicker · 13 PromptInput · 14 ChoicePrompt · 15 Message · 16 FeedbackBar · 17 FollowUps · 18 UsageMeter
-**Trust layer:** 19 AutonomyControl · 20 ActionReceipt · 21 ProvenanceMeter · 22 SuggestionBlock · 23 MemoryNotice
+**Trust layer:** 19 AutonomyControl · 20 ActionReceipt (free sample) · 21 ProvenanceMeter · 22 SuggestionBlock · 23 MemoryNotice
 
 Notation: *padding* is vertical/horizontal. "Hug" and "Fill" are auto-layout sizing. Colours are variable names.
 
@@ -433,6 +433,6 @@ Layout: a 1440-wide frame; sidebar 264 (fill `surface-raised`, right border `lin
 ## 7. Publishing
 
 1. **Library:** Assets → Publish. Write a changelog line (for example "1.0 — 18 components").
-2. **Free sample on Figma Community:** duplicate the file and delete all but the 10 sample components, Foundations and Read me. Set the cover from the `Cover` page, then publish. Put the landing-page link in the description. This is ongoing free discovery.
+2. **Free sample on Figma Community:** duplicate the file and delete all but the 11 sample components, Foundations and Read me. Set the cover from the `Cover` page, then publish. Put the landing-page link in the description. This is ongoing free discovery.
 3. **Paid file:** deliver it through your store as a "duplicate this file" link, or as an exported `.fig`.
 4. **Keep it in sync:** when the code changes, update `design-system/project`, then rerun `node scripts/build-figma-tokens.js` and re-import. Record the change on the Changelog page.

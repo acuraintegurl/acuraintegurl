@@ -4,12 +4,12 @@ Thanks for downloading. This is a working slice of Tandem, the AI-first design s
 
 ## What's inside
 
-- `demo.html`: open it in a browser to see all 10 components live, in light and dark.
+- `demo.html`: open it in a browser to see all 11 components live, in light and dark.
 - `tokens.css`: the colour, type, spacing and radius tokens as CSS custom properties.
 - `tandem.css` + `tandem.js`: the components (React 18, exposed on `window.Tandem`).
 - `guidelines/`: principles, foundations and usage rules for each component.
 
-Components: Button, Badge, ProvenanceBadge, ThinkingIndicator, AgentRun, ToolCall, Citation, SourceList, ApprovalCard, AIError.
+Components: Button, Badge, ProvenanceBadge, ThinkingIndicator, AgentRun, ToolCall, Citation, SourceList, ApprovalCard, AIError, ActionReceipt.
 
 ## Use it in a page
 

@@ -1,4 +1,4 @@
-/* Tandem free sample — 10 components. Full kit: Core, Pro and Team licences. */
+/* Tandem free sample — 11 components. Full kit: Core, Pro and Team licences. */
 (function () {
   var React = window.React;
   var h = React.createElement, useState = React.useState, useEffect = React.useEffect;
@@ -213,6 +213,27 @@
         props.secondaryLabel ? h(Button, { size: 'sm', onClick: props.onSecondary }, props.secondaryLabel) : null));
   }
 
+  /* ---------- ActionReceipt ---------- */
+  function ActionReceipt(props) {
+    var total = props.undoSeconds == null ? 10 : props.undoSeconds;
+    var sl = useState(total), left = sl[0], setLeft = sl[1];
+    var su = useState(false), undone = su[0], setUndone = su[1];
+    useEffect(function () {
+      if (undone || left <= 0 || !props.onUndo) return undefined;
+      var id = setInterval(function () { setLeft(function (s) { return s - 1; }); }, 1000);
+      return function () { clearInterval(id); };
+    }, [undone, left > 0]);
+    var canUndo = !!props.onUndo && !undone && left > 0;
+    return h('div', { className: cx('td-receipt', undone && 'td-receipt-undone'), role: 'status' },
+      h('span', { className: 'td-receipt-ico', 'aria-hidden': true }, h(Icon, { name: undone ? 'undo' : 'check', size: 14 })),
+      h('div', { className: 'td-receipt-body' },
+        h('p', { className: 'td-receipt-title' }, undone ? (props.undoneTitle || 'Undone') : props.title),
+        h('p', { className: 'td-receipt-meta' }, [props.agent, props.time].filter(Boolean).join(' · ') + (props.onUndo && !undone && left <= 0 ? ' · Can no longer be undone' : ''))),
+      props.onView && !undone ? h(Button, { size: 'sm', variant: 'ghost', onClick: props.onView }, props.viewLabel || 'View') : null,
+      canUndo ? h(Button, { size: 'sm', icon: 'undo', onClick: function () { setUndone(true); props.onUndo(); } }, 'Undo', h('span', { className: 'td-num', 'aria-label': left + ' seconds left' }, left + 's')) : null,
+      canUndo ? h('span', { className: 'td-receipt-timer', 'aria-hidden': true }, h('i', { style: { width: (100 * left / total) + '%' } })) : null);
+  }
+
   var Tandem = window.Tandem || (window.Tandem = {});
-  Object.assign(Tandem, { Button: Button, Badge: Badge, ProvenanceBadge: ProvenanceBadge, ThinkingIndicator: ThinkingIndicator, AgentRun: AgentRun, ToolCall: ToolCall, Citation: Citation, SourceList: SourceList, ApprovalCard: ApprovalCard, AIError: AIError, Icon: Icon });
+  Object.assign(Tandem, { Button: Button, Badge: Badge, ProvenanceBadge: ProvenanceBadge, ThinkingIndicator: ThinkingIndicator, AgentRun: AgentRun, ToolCall: ToolCall, Citation: Citation, SourceList: SourceList, ApprovalCard: ApprovalCard, AIError: AIError, ActionReceipt: ActionReceipt, Icon: Icon });
 })();
