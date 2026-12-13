@@ -13,6 +13,7 @@ const out = path.join(root, 'examples', 'tw');
 const SCREENS = [
   { file: 'draft-review', name: 'DraftReview', title: 'Draft review — a Tandem example screen (Tailwind)' },
   { file: 'agent-inbox', name: 'AgentInbox', title: 'Agent inbox — a Tandem example screen (Tailwind)' },
+  { file: 'ai-sdk-chat', name: 'AISDKChat', title: 'AI SDK chat — Tandem rendering useChat() messages (Tailwind)' },
 ];
 
 // Map react / react-dom to the UMD globals.

@@ -11,6 +11,7 @@ A sellable design system for the moments AI products usually get wrong: thinking
 | `tailwind/` | All 18 components as typed React + Tailwind v4 source (Pro tier), with a generated `tandem.css` theme |
 | `examples/agent-workspace.html` | A full, interactive agent-run screen built only from Tandem components (fictional data) |
 | `examples/draft-review.html` | Tailwind example: co-writing a document with an agent, with provenance on every paragraph. Source: `tailwind/examples/draft-review.tsx` |
+| `examples/ai-sdk-chat.html` | Tailwind example: the Vercel AI SDK adapter rendering every message part and tool state, including approvals |
 | `examples/agent-inbox.html` | Tailwind example: a team's background agents, covering approvals, live runs, failures and credit limits. Source: `tailwind/examples/agent-inbox.tsx` |
 | `dist/tandem-sample.zip` | **The free sample** (lead magnet): 10 components, tokens, guidelines, demo page. Attach it to your welcome email |
 | `docs/research.md` | Pattern research across current AI products (Mobbin), the evidence behind every component |

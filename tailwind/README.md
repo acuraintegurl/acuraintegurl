@@ -57,6 +57,7 @@ Spacing uses Tailwind's default 4px scale. Tandem `space-1…7` (4, 8, 12, 16, 2
 ```
 tandem.css               generated from tokens.json by scripts/build-tailwind.js (do not edit)
 index.ts                 everything below, re-exported
+adapters/ai-sdk.tsx      AIThread, AIMessage, AIToolApproval, toToolCall, toAgentSteps, toSources
 lib/utils.tsx            cn, Icon (16 icons), Spinner, Dots, useElapsed, formatElapsed, focusRing
 components/
   button.tsx             Button, IconButton, buttonClass()
@@ -78,11 +79,57 @@ components/
   usage-meter.tsx        UsageMeter
 ```
 
+## Using it with the Vercel AI SDK
+
+`adapters/ai-sdk.tsx` renders `useChat()` messages with Tandem. It works with AI SDK v5, v6 and v7 `UIMessage` objects (type-checked against all three) and does not depend on the `ai` package.
+
+```tsx
+import { useChat } from '@ai-sdk/react';
+import { AIThread, type ToolPresentations } from '@/components/tandem/adapters/ai-sdk';
+import { PromptInput, FeedbackBar } from '@/components/tandem';
+
+const tools: ToolPresentations = {
+  searchWeb: { label: 'Search the web', args: (i) => `"${i.query}"` },
+  sendEmail: { label: 'Send the email', approval: (i) => ({ title: `Email ${i.to.length} people?`, risk: 'high', target: i.to.join(', '), preview: i.body }) },
+};
+
+export function Chat() {
+  const { messages, status, error, sendMessage, stop, regenerate, addToolApprovalResponse } = useChat();
+  return (
+    <>
+      <AIThread messages={messages} status={status} error={error} tools={tools}
+        onApprovalResponse={addToolApprovalResponse} onRetry={() => regenerate()}
+        runTitle={() => 'Working on it'} footer={(m, done) => (done ? <FeedbackBar /> : null)} />
+      <PromptInput busy={status === 'submitted' || status === 'streaming'} onSubmit={(text) => sendMessage({ text })} onStop={stop} />
+    </>
+  );
+}
+```
+
+| AI SDK part | Tandem |
+|---|---|
+| `text` (streaming / done) | StreamingText with caret, then plain text |
+| `reasoning` | Narrated ThinkingIndicator while streaming, then a "Show reasoning" disclosure |
+| `tool-*` / `dynamic-tool`: input-streaming, input-available | ToolCall, running |
+| `approval-requested` | ApprovalCard with your copy and risk level, wired to `addToolApprovalResponse` |
+| `approval-responded`, `output-denied` | ToolCall; a denial reads as your decision, not a failure |
+| `output-available` / `output-error` | ToolCall, done or failed, with output to expand |
+| `source-url`, `source-document` | SourceList |
+| `step-start` | Step boundaries when you pass `runTitle`: tools grouped into an AgentRun |
+| `file` | Attachment chip |
+| `data-*` | Your `renderData` |
+| status `submitted` / `error` | Quiet ThinkingIndicator / AIError with what finished and Try again |
+
+Two rules are built in. A tool error the agent recovered from stays visible on its row, but doesn't fail the run. A step the person denied reads as done, with "You denied this" as its detail. `toToolCall`, `toAgentSteps`, `toSources` and `AIToolApproval` are exported, so you can build your own layouts.
+
+See it running: `examples/ai-sdk-chat.html` (source: `examples/ai-sdk-chat.tsx`). It streams the same message parts as a real agent run.
+
 ## Example screens
 
-`examples/` holds two full screens built only from these components and Tailwind utilities. Copy them as starting points:
+`examples/` holds three full screens built only from these components and Tailwind utilities. Copy them as starting points:
 
 - `draft-review.tsx`: co-writing a document. Provenance on every paragraph, a provenance meter, streamed suggestions with accept or reject, a choice prompt, and a source check.
+- `ai-sdk-chat.tsx`: the AI SDK adapter end to end. Reasoning, tool calls, a recovered tool error, an approval you can grant or deny, sources, and a model error with retry.
 - `agent-inbox.tsx`: a team's background agents. Approvals by risk, live runs that can be stopped, an estimated long task, failures that keep finished work, and credit limits.
 
 Both use `[&>section]:max-w-none` on their containers to let cards fill a column. That's the pattern to use when a component's default max width is too narrow for your layout. Built versions are in the repo's `examples/` folder (`npm run build:examples`).
