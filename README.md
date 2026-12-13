@@ -18,6 +18,8 @@ A sellable design system for the moments AI products usually get wrong: thinking
 | `docs/research.md` | Pattern research across current AI products (Mobbin), the evidence behind every component |
 | `docs/business-plan.md` | Products, pricing, revenue math, stack, 13-week timeline, risks |
 | `docs/figma-build-guide.md` | Step-by-step spec for building the Figma library: variables, styles, icons, all 23 components, QA, publishing |
+| `docs/competition.md` | Tandem vs shadcn AI patterns and assistant-ui: feature matrix, positioning, pricing, verdict |
+| `design-system/figma/sheet.html` | Every component and state, light and dark, as labelled frames to import with html.to.design |
 | `design-system/figma/` | Token files (W3C format) to import as Figma variables, with Light and Dark modes |
 | `docs/license-draft.md` | Plain-language licence terms for each tier (get it reviewed) |
 | `marketing/content-calendar.md` | 12 drafted posts (4 weeks), LinkedIn and X |

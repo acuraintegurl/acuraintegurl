@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tandem — Figma import sheet</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../../site/tokens.css">
+  <link rel="stylesheet" href="../../site/tandem.css">
+  <style>
+    /* Sheet layout only. Each [data-frame] becomes one Figma frame when imported. */
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #d9d6cc; }
+    .sheet-theme { padding: 48px; display: flex; flex-direction: column; gap: 48px; background: var(--surface); }
+    .sheet-theme > h1 { margin: 0; font-size: 40px; line-height: 44px; letter-spacing: -0.02em; }
+    .sheet-group > h2 { margin: 0 0 16px; font-size: 22px; line-height: 28px; }
+    .sheet-row { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+    [data-frame] { display: flex; flex-direction: column; gap: 8px; }
+    [data-frame] > .sheet-label { font: 500 12px/16px var(--font-mono); color: var(--ink-muted); }
+    [data-frame] > .sheet-body { width: var(--w, 560px); }
+    *, *::before, *::after { animation-play-state: paused !important; transition: none !important; }
+  </style>
+</head>
+<body>
+  <div id="sheet"></div>
+  <script src="../../site/vendor/react.production.min.js"></script>
+  <script src="../../site/vendor/react-dom.production.min.js"></script>
+  <script>window.setInterval = function () { return 0; };</script>
+  <script src="../../site/tandem.js"></script>
+  <script src="sheet.js"></script>
+</body>
+</html>

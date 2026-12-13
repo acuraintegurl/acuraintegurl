@@ -2,9 +2,11 @@
 
 How to build the Tandem Figma library so it matches the code exactly. Every measurement here comes from `design-system/project/components/bundle.css`. If the two ever disagree, the code is right; fix the guide.
 
-**Order of work:** set up the file → import variables → text and effect styles → icons → the 10 free-sample components → the other 8 → example screens → publish.
+**Order of work:** set up the file → import variables → text and effect styles → icons → the 10 free-sample components → the other 13 → example screens → publish.
 
-**Rough time at 5–8 hrs a week:** setup and foundations 1 weekend · free sample 2–3 weekends · remaining 8 components 2–3 weekends · screens and publishing 1 weekend.
+**Rough time at 5–8 hrs a week:** setup and foundations 1 weekend · free sample 2–3 weekends · remaining 13 components 3–4 weekends · screens and publishing 1 weekend.
+
+**Fast start:** `design-system/figma/sheet.html` renders every component in its main states, light and dark, as 106 labelled frames (`Button / Primary`, `ApprovalCard / High`, …). Open it locally, import it with the html.to.design plugin, then use the imported layers as tracing references: rebuild each one with auto layout and variables using the specs below, and check your component against the frame beside it. The sheet uses the live components, so it can't drift from the code. Don't publish the imported layers themselves: they have no auto layout or variables.
 
 ---
 
