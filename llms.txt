@@ -1,0 +1,19 @@
+# Tandem
+
+> AI-first design system: 23 components, tokens and usage rules for thinking states, agent runs, tool calls, approvals, citations, provenance, autonomy, memory, errors and limits. Plain CSS + React, Tailwind v4 + typed React, Vercel AI SDK adapter, Figma build guide.
+
+## For agents building UI
+- [DESIGN.md](DESIGN.md): hard rules, tokens, every component's guidelines and a chooser table. Read this first.
+- [Tailwind components](tailwind/README.md): install, theming, AI SDK adapter.
+- [Component props](design-system/project/components/index.d.ts)
+
+## Examples
+- [Agent workspace](examples/agent-workspace.html)
+- [Draft review](examples/draft-review.html): co-writing with provenance.
+- [Agent inbox](examples/agent-inbox.html): approvals, runs, failures, autonomy, receipts.
+- [AI SDK chat](examples/ai-sdk-chat.html): useChat() rendered with Tandem.
+
+## Design
+- [Brand book](design-system/project/README.md)
+- [Figma build guide](docs/figma-build-guide.md)
+- [Research](docs/research.md)

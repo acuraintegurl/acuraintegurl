@@ -6,6 +6,7 @@ A sellable design system for the moments AI products usually get wrong: thinking
 
 | Path | What |
 |---|---|
+| `DESIGN.md`, `llms.txt` | Agent-readable rules: what AI coding tools (Claude Code, Cursor, v0) read before they build with Tandem. Generated |
 | `index.html`, `site/` | Waitlist landing page, built with the kit's own live components |
 | `design-system/project/` | The design system source: tokens, 23 React components, guidelines, cover |
 | `tailwind/` | All 23 components as typed React + Tailwind v4 source (Pro tier), with a generated `tandem.css` theme |
@@ -34,6 +35,7 @@ node scripts/build-figma-tokens.js  # regenerate the Figma token files
 node scripts/build-tailwind.js  # regenerate tailwind/tandem.css from the tokens
 npm install && npm run build:examples  # rebuild the Tailwind example pages
 npm run typecheck               # strict TypeScript check of tailwind/
+node scripts/build-design-md.js # regenerate DESIGN.md and llms.txt
 node scripts/render-social.js   # regenerate post images (needs Playwright)
 ```
 

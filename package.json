@@ -3,7 +3,7 @@
   "private": true,
   "description": "Tandem, an AI-first design system. Build tooling only; the components have no runtime dependencies beyond React.",
   "scripts": {
-    "build": "node scripts/build-site.js && node scripts/build-tailwind.js && node scripts/build-tailwind-examples.js",
+    "build": "node scripts/build-site.js && node scripts/build-tailwind.js && node scripts/build-tailwind-examples.js && node scripts/build-design-md.js && node scripts/build-sample.js",
     "build:tailwind": "node scripts/build-tailwind.js",
     "build:examples": "node scripts/build-tailwind-examples.js",
     "typecheck": "tsc -p tailwind/tsconfig.json"
